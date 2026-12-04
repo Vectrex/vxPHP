@@ -21,7 +21,7 @@ use vxPHP\Routing\Route;
  *
  * @author Gregor Kofler
  *
- * @version 0.8.4 2025-01-13
+ * @version 0.8.5 2026-12-04
  *
  */
 abstract class Controller
@@ -81,7 +81,7 @@ abstract class Controller
      * @param Request $request
      * @return Controller
      */
-    public function setRequest(Request $request): Controller
+    public function setRequest(Request $request): self
     {
         $this->request = $request;
         return $this;
@@ -99,7 +99,7 @@ abstract class Controller
      * @param Route $route
      * @return Controller
      */
-    public function setRoute(Route $route): Controller
+    public function setRoute(Route $route): self
     {
         $this->route = $route;
         return $this;
@@ -163,7 +163,7 @@ abstract class Controller
      * @param array $parameters
      * @return Controller
      */
-	public static function createControllerFromRoute(Route $route, string $namespace, ?Request $request = null, array $parameters = []): Controller
+	public static function createControllerFromRoute(Route $route, string $namespace, ?Request $request = null, array $parameters = []): self
     {
 		$controllerClass = trim($namespace, '\\') . $route->getControllerClassName();
 

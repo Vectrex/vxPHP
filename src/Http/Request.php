@@ -34,24 +34,24 @@ use vxPHP\Http\Exception\SuspiciousOperationException;
  */
 class Request
 {
-    public const HEADER_FORWARDED = 0b00001; // When using RFC 7239
-    public const HEADER_X_FORWARDED_FOR = 0b00010;
-    public const HEADER_X_FORWARDED_HOST = 0b00100;
-    public const HEADER_X_FORWARDED_PROTO = 0b01000;
-    public const HEADER_X_FORWARDED_PORT = 0b10000;
-    public const HEADER_X_FORWARDED_ALL = 0b11110; // All "X-Forwarded-*" headers
-    public const HEADER_X_FORWARDED_AWS_ELB = 0b11010; // AWS ELB doesn't send X-Forwarded-Host
+    public const int HEADER_FORWARDED = 0b00001; // When using RFC 7239
+    public const int HEADER_X_FORWARDED_FOR = 0b00010;
+    public const int HEADER_X_FORWARDED_HOST = 0b00100;
+    public const int HEADER_X_FORWARDED_PROTO = 0b01000;
+    public const int HEADER_X_FORWARDED_PORT = 0b10000;
+    public const int HEADER_X_FORWARDED_ALL = 0b11110; // All "X-Forwarded-*" headers
+    public const int HEADER_X_FORWARDED_AWS_ELB = 0b11010; // AWS ELB doesn't send X-Forwarded-Host
 
-    public const METHOD_HEAD = 'HEAD';
-    public const METHOD_GET = 'GET';
-    public const METHOD_POST = 'POST';
-    public const METHOD_PUT = 'PUT';
-    public const METHOD_PATCH = 'PATCH';
-    public const METHOD_DELETE = 'DELETE';
-    public const METHOD_PURGE = 'PURGE';
-    public const METHOD_OPTIONS = 'OPTIONS';
-    public const METHOD_TRACE = 'TRACE';
-    public const METHOD_CONNECT = 'CONNECT';
+    public const string METHOD_HEAD = 'HEAD';
+    public const string METHOD_GET = 'GET';
+    public const string METHOD_POST = 'POST';
+    public const string METHOD_PUT = 'PUT';
+    public const string METHOD_PATCH = 'PATCH';
+    public const string METHOD_DELETE = 'DELETE';
+    public const string METHOD_PURGE = 'PURGE';
+    public const string METHOD_OPTIONS = 'OPTIONS';
+    public const string METHOD_TRACE = 'TRACE';
+    public const string METHOD_CONNECT = 'CONNECT';
 
     /**
      * @var string[]
@@ -236,7 +236,7 @@ class Request
      * @param array                $server     The SERVER parameters
      * @param string|resource|null $content    The raw body data
      */
-    public function __construct(array $query = [], array $request = [], array $attributes = [], array $cookies = [], array $files = [], array $server = [], $content = null)
+    public function __construct(array $query = [], array $request = [], array $attributes = [], array $cookies = [], array $files = [], array $server = [], mixed $content = null)
     {
         $this->initialize($query, $request, $attributes, $cookies, $files, $server, $content);
     }
@@ -254,7 +254,7 @@ class Request
      * @param array                $server     The SERVER parameters
      * @param string|resource|null $content    The raw body data
      */
-    public function initialize(array $query = [], array $request = [], array $attributes = [], array $cookies = [], array $files = [], array $server = [], $content = null): void
+    public function initialize(array $query = [], array $request = [], array $attributes = [], array $cookies = [], array $files = [], array $server = [], mixed $content = null): void
     {
         $this->request = new ParameterBag($request);
         $this->query = new ParameterBag($query);
@@ -282,7 +282,7 @@ class Request
      *
      * @return static
      */
-    public static function createFromGlobals(): Request
+    public static function createFromGlobals(): self
     {
         $request = self::createRequestFromFactory($_GET, $_POST, [], $_COOKIE, $_FILES, $_SERVER);
 
@@ -312,7 +312,7 @@ class Request
      *
      * @return static
      */
-    public static function create(string $uri, string $method = 'GET', array $parameters = [], array $cookies = [], array $files = [], array $server = [], $content = null): Request
+    public static function create(string $uri, string $method = 'GET', array $parameters = [], array $cookies = [], array $files = [], array $server = [], mixed $content = null): self
     {
         $server = array_replace([
             'SERVER_NAME' => 'localhost',
@@ -430,7 +430,7 @@ class Request
      *
      * @return static
      */
-    public function duplicate(?array $query = null, ?array $request = null, ?array $attributes = null, ?array $cookies = null, ?array $files = null, ?array $server = null): Request
+    public function duplicate(?array $query = null, ?array $request = null, ?array $attributes = null, ?array $cookies = null, ?array $files = null, ?array $server = null): self
     {
         $dup = clone $this;
         if (null !== $query) {
@@ -688,7 +688,7 @@ class Request
      *
      * @return mixed
      */
-    public function get(string $key, $default = null)
+    public function get(string $key, mixed $default = null): mixed
     {
         if ($this !== $result = $this->attributes->get($key, $this)) {
             return $result;
@@ -847,7 +847,7 @@ class Request
      *
      * @return int|string can be a string if fetched from the server bag
      */
-    public function getPort()
+    public function getPort(): int|string
     {
         if ($this->isFromTrustedProxy() && $host = $this->getTrustedValues(self::HEADER_X_FORWARDED_PORT)) {
             $host = $host[0];
@@ -893,7 +893,7 @@ class Request
     /**
      * Gets the user info.
      *
-     * @return string A username and, optionally, scheme-specific information about how to gain authorization to access the server
+     * @return string|null A username and, optionally, scheme-specific information about how to gain authorization to access the server
      */
     public function getUserInfo(): ?string
     {
@@ -1280,7 +1280,7 @@ class Request
      * @param string|null $format The format
      * @param string|array $mimeTypes The associated mime types (the preferred one must be the first as it will be used as the content type)
      */
-    public function setFormat(?string $format, $mimeTypes): void
+    public function setFormat(?string $format, string|array $mimeTypes): void
     {
         if (null === static::$formats) {
             static::initializeFormats();
@@ -1524,10 +1524,8 @@ class Request
             return $this->preferredFormat;
         }
 
-        foreach ($this->getAcceptableContentTypes() as $mimeType) {
-            if ($this->preferredFormat = $this->getFormat($mimeType)) {
-                return $this->preferredFormat;
-            }
+        if (array_any($this->getAcceptableContentTypes(), fn($mimeType) => $this->preferredFormat = $this->getFormat($mimeType))) {
+            return $this->preferredFormat;
         }
 
         return $default;
@@ -1582,7 +1580,7 @@ class Request
         $languages = AcceptHeader::fromString($this->headers->get('Accept-Language'))->all();
         $this->languages = [];
         foreach ($languages as $lang => $acceptHeaderItem) {
-            if (false !== strpos($lang, '-')) {
+            if (str_contains($lang, '-')) {
                 $codes = explode('-', $lang);
                 if ('i' === $codes[0]) {
                     // Language not listed in ISO 639 that are not variants
@@ -1826,8 +1824,7 @@ class Request
         }
 
         $pathInfo = substr($requestUri, strlen($baseUrl));
-        if (false === $pathInfo || '' === $pathInfo) {
-            // If substr() returns false then PATH_INFO is set to an empty string
+        if ('' === $pathInfo) {
             return '/';
         }
 
@@ -1863,8 +1860,7 @@ class Request
             if (class_exists('Locale', false)) {
                 \Locale::setDefault($locale);
             }
-        } catch (\Exception $e) {
-        }
+        } catch (\Exception) {}
     }
 
     /**
@@ -1873,7 +1869,7 @@ class Request
      */
     private function getUrlencodedPrefix(string $string, string $prefix): ?string
     {
-        if (0 !== strpos(rawurldecode($string), $prefix)) {
+        if (!str_starts_with(rawurldecode($string), $prefix)) {
             return null;
         }
 
@@ -1928,14 +1924,13 @@ class Request
         if ((self::$trustedHeaderSet & self::HEADER_FORWARDED) && $this->headers->has(self::$trustedHeaders[self::HEADER_FORWARDED])) {
             $forwarded = $this->headers->get(self::$trustedHeaders[self::HEADER_FORWARDED]);
             $parts = HeaderUtils::split($forwarded, ',;=');
-            $forwardedValues = [];
             $param = self::$forwardedParams[$type];
             foreach ($parts as $subParts) {
                 if (null === $v = HeaderUtils::combine($subParts)[$param] ?? null) {
                     continue;
                 }
                 if (self::HEADER_X_FORWARDED_PORT === $type) {
-                    if (']' === substr($v, -1) || false === $v = strrchr($v, ':')) {
+                    if (str_ends_with($v, ']') || false === $v = strrchr($v, ':')) {
                         $v = $this->isSecure() ? ':443' : ':80';
                     }
                     $v = '0.0.0.0'.$v;
@@ -1981,7 +1976,7 @@ class Request
                 if ($i) {
                     $clientIps[$key] = $clientIp = substr($clientIp, 0, $i);
                 }
-            } elseif (0 === strpos($clientIp, '[')) {
+            } elseif (str_starts_with($clientIp, '[')) {
                 // Strip brackets and :port from IPv6 addresses.
                 $i = strpos($clientIp, ']', 1);
                 $clientIps[$key] = $clientIp = substr($clientIp, 1, $i - 1);

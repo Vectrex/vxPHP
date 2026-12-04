@@ -8,13 +8,12 @@
  * file that was distributed with this source code.
  */
 
-
 namespace vxPHP\Observer;
 
 /**
  * simple dispatcher-listener implementation
  *
- * @version 0.4.3 2025-01-13
+ * @version 0.4.4 2026-12-04
  * @author Gregor Kofler
  *
  */
@@ -37,7 +36,7 @@ class EventDispatcher
 	/**
 	 * register object hashes
 	 * an object is served only once
-	 * 
+	 *
 	 * @var array
 	 */
 	private array $registeredHashes = [];
@@ -45,7 +44,7 @@ class EventDispatcher
 	/**
 	 * last event which was served
 	 * wraps emitting element
-	 * 
+	 *
 	 * @var Event|null
      */
 	private	?Event $lastEvent;
@@ -70,10 +69,10 @@ class EventDispatcher
 
 	/**
 	 * get dispatcher instance
-	 * 
+	 *
 	 * @return EventDispatcher
 	 */
-	public static function getInstance(): EventDispatcher
+	public static function getInstance(): self
     {
 		if(is_null(self::$instance)) {
 			self::$instance = new self();
@@ -84,26 +83,26 @@ class EventDispatcher
 
 	/**
 	 * remove a subscriber from the registry
-	 * 
+	 *
 	 * @param SubscriberInterface $instance
 	 */
 	public function removeSubscriber(SubscriberInterface $instance): void
     {
 		// check for object hash
 
-		if(false !== ($pos = array_search(spl_object_hash($instance), $this->registeredHashes, true))) {
-		
+		if(false !== ($pos = array_search(spl_object_id($instance), $this->registeredHashes, true))) {
+
 			// remove instance from registry before re-inserting
-			
+
 			unset($this->registeredHashes[$pos]);
 
 			foreach($instance::getEventsToSubscribe() as $eventName => $parameters) {
-			
+
 				$methodName	= array_shift($parameters);
 				$callable = array($instance, $methodName);
-			
+
 				foreach($this->registry[$eventName] as $priority => $subscribers) {
-						
+
 					if (false !== ($pos = array_search($callable, $subscribers, TRUE))) {
 						unset(
 							$this->registry[$eventName][$priority][$pos],
@@ -115,28 +114,28 @@ class EventDispatcher
 			}
 		}
 	}
-	
+
 	/**
 	 * register a subscriber for event types provided by subscriber
-	 * 
+	 *
 	 * @param SubscriberInterface $instance
 	 */
 	public function addSubscriber(SubscriberInterface $instance): void
     {
 		// make sure that an already registered object is removed before re-registering
-		
+
 		$this->removeSubscriber($instance);
 
 		// register object hash
 
-		$this->registeredHashes[] = spl_object_hash($instance);
+		$this->registeredHashes[] = spl_object_id($instance);
 
 		// parameters contain at least a method name; additionally a priority can be added
-		
+
 		foreach($instance::getEventsToSubscribe() as $eventName => $parameters) {
 
 			$parameters	= (array) $parameters;
-			$methodName	= array_shift($parameters); 
+			$methodName	= array_shift($parameters);
 
 			if(count($parameters)) {
 				$priority = (int) $parameters[0];
@@ -159,7 +158,7 @@ class EventDispatcher
 
 	/**
 	 * receive an event served by $subject and call inform all subscribing listeners
-	 * 
+	 *
 	 * @param Event $event
 	 */
 	public function dispatch(Event $event): void
@@ -224,13 +223,8 @@ class EventDispatcher
             return !empty($this->registry[$eventName]);
         }
 
-        foreach($this->registry as $listeners) {
-            if(!empty($listeners)) {
-                return true;
-            }
-        }
+        return array_any($this->registry, static fn($listeners) => !empty($listeners));
 
-        return false;
     }
 
 
@@ -244,15 +238,15 @@ class EventDispatcher
 	private function getSortedRegistry(string $eventName): array
     {
 		if(!isset($this->sortedRegistry[$eventName])) {
-			
+
 			$this->sortedRegistry[$eventName] = [];
-			
+
 			if (isset($this->registry[$eventName])) {
-				
+
 				// sort reverse by priority key
 
 				krsort($this->registry[$eventName]);
-				
+
 				// merge the sorted arrays into one
 
 				$this->sortedRegistry[$eventName] = call_user_func_array('array_merge', $this->registry[$eventName]);

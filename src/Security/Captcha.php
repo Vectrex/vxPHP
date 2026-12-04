@@ -15,7 +15,7 @@ use vxPHP\Security\Exception\CaptchaException;
 
 /**
  * Captcha
- * @version 0.2.6, 2025-01-13
+ * @version 0.2.7, 2026-12-04
  * @author Gregor Kofler
  */
 class Captcha
@@ -60,19 +60,19 @@ class Captcha
         return $this->string;
     }
 
-    public function tiltLetters($tilt): Captcha
+    public function tiltLetters($tilt): self
     {
-        $this->tiltedLetters = (boolean)$tilt;
+        $this->tiltedLetters = (bool) $tilt;
         return $this;
     }
 
-    public function setFonts($fonts): Captcha
+    public function setFonts($fonts): self
     {
         $this->fonts = (array)$fonts;
         return $this;
     }
 
-    public function setBgColor($bgColor): Captcha
+    public function setBgColor($bgColor): self
     {
         if (!preg_match('/^#?([0-9a-f]{6})$/i', trim($bgColor), $matches)) {
             throw new CaptchaException(sprintf("Invalid background color '%s'.", trim($bgColor)));
@@ -87,7 +87,7 @@ class Captcha
         return $this;
     }
 
-    public function setFontColor($color): Captcha
+    public function setFontColor($color): self
     {
         foreach ((array)$color as $c) {
 
@@ -105,7 +105,7 @@ class Captcha
         return $this;
     }
 
-    public function setGridColor($color): Captcha
+    public function setGridColor($color): self
     {
         foreach ((array)$color as $c) {
 
@@ -123,7 +123,7 @@ class Captcha
         return $this;
     }
 
-    public function setGridSpacing(int $gridSpacing): Captcha
+    public function setGridSpacing(int $gridSpacing): self
     {
         $this->gridSpacing = max(2, $gridSpacing);
         return $this;
