@@ -18,7 +18,7 @@ use vxPHP\Security\Csrf\Exception\CsrfTokenException;
  * session storage for CSRF tokens
  *
  * @author Gregor Kofler
- * @version 0.2.2 2025-01-13
+ * @version 0.2.3 2026-12-09
  *
  */
 class CsrfTokenSessionStorage
@@ -31,18 +31,6 @@ class CsrfTokenSessionStorage
     public const string SESSION_NAMESPACE = '_csrf';
 
     /**
-     * the session data bag which is used to store the token
-     *
-     * @var SessionDataBag
-     */
-    private SessionDataBag $sessionDataBag;
-
-    /**
-     * @var string
-     */
-    private string $namespace;
-
-    /**
      * constructor
      * retrieve session data (and if needed to initialize session along the way)
      * and the namespace under which the token is stored
@@ -50,10 +38,14 @@ class CsrfTokenSessionStorage
      * @param SessionDataBag $sessionDataBag
      * @param string $namespace
      */
-    public function __construct(SessionDataBag $sessionDataBag, string $namespace = self::SESSION_NAMESPACE)
+    public function __construct(
+        /**
+         * the session data bag which is used to store the token
+         */
+        private readonly SessionDataBag $sessionDataBag,
+        private readonly string $namespace = self::SESSION_NAMESPACE
+    )
     {
-        $this->sessionDataBag = $sessionDataBag;
-        $this->namespace = $namespace;
     }
 
     /**

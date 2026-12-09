@@ -96,7 +96,7 @@ class FileBag extends ParameterBag
                     $file = new UploadedFile($file['tmp_name'], $file['name']);
                 }
             } else {
-                $file = array_map([$this, 'convertFileInformation'], $file);
+                $file = array_map($this->convertFileInformation(...), $file);
                 if (array_keys($keys) === $keys) {
                     $file = array_filter($file);
                 }

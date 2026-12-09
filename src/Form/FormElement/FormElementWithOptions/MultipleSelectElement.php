@@ -19,7 +19,7 @@ use vxPHP\Template\Exception\SimpleTemplateException;
  * a select element of type multiple
  *
  * @author Gregor Kofler
- * @version 0.8.2 2021-07-10
+ * @version 0.8.3 2026-12-09
  */
 class MultipleSelectElement extends SelectElement
 {
@@ -58,7 +58,7 @@ class MultipleSelectElement extends SelectElement
 
 			//ENT_QUOTES not set
 
-			$this->value = array_map('htmlspecialchars', (array) $value);
+			$this->value = array_map(htmlspecialchars(...), (array) $value);
 		}
 
 		foreach($this->options as $o) {

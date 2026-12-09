@@ -32,13 +32,13 @@ class AnchorHref extends SimpleTemplateFilter implements SimpleTemplateFilterInt
     {
         $templateString = preg_replace_callback(
             '~<a(.*?)\s+href=(["\'])\$([a-z0-9_]+[a-z0-9_./-]*)(.*?)\2(.*?)>~i',
-            [$this, 'filterHrefWithPath'],
+            $this->filterHrefWithPath(...),
             $templateString
         );
 
         $templateString = preg_replace_callback(
             '~<a(.*?)\s+href=(["\'])\$/([a-z0-9_.-]+)(.*?)\2(.*?)>~i',
-            [$this, 'filterHref'],
+            $this->filterHref(...),
             $templateString
         );
 
@@ -66,9 +66,7 @@ class AnchorHref extends SimpleTemplateFilter implements SimpleTemplateFilterInt
             $observeRewrite = $application->getRouter()->getServerSideRewrite();
         }
 
-        if (is_null($script)) {
-            $script = basename(trim(Request::createFromGlobals()->getScriptName(), '/'));
-        }
+        $script ??= basename(trim(Request::createFromGlobals()->getScriptName(), '/'));
 
         $matchSegments = explode('/', $matches[3]);
         $pathToFind = array_shift($matchSegments);
@@ -105,9 +103,7 @@ class AnchorHref extends SimpleTemplateFilter implements SimpleTemplateFilterInt
                     $uriParts[] = basename($script, '.php');
                 }
             } else {
-                if (is_null($assetsPath)) {
-                    $assetsPath = Application::getInstance()->getRelativeAssetsPath();
-                }
+                $assetsPath ??= Application::getInstance()->getRelativeAssetsPath();
 
                 $uriParts[] = ltrim($assetsPath, '/') . $script;
             }
@@ -139,13 +135,9 @@ class AnchorHref extends SimpleTemplateFilter implements SimpleTemplateFilterInt
         static $script;
         static $observeRewrite;
 
-        if (is_null($script)) {
-            $script = trim(Request::createFromGlobals()->getScriptName(), '/');
-        }
+        $script ??= trim(Request::createFromGlobals()->getScriptName(), '/');
 
-        if (is_null($observeRewrite)) {
-            $observeRewrite = Application::getInstance()->getRouter()->getServerSideRewrite();
-        }
+        $observeRewrite ??= Application::getInstance()->getRouter()->getServerSideRewrite();
 
         $matches[4] = html_entity_decode($matches[4]);
 

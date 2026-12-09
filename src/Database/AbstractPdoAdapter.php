@@ -15,7 +15,7 @@ namespace vxPHP\Database;
  *
  * @author Gregor Kofler, info@gregorkofler.com
  * 
- * @version 0.16.2, 2025-01-13
+ * @version 0.16.3 2026-12-09
  */
 abstract class AbstractPdoAdapter implements DatabaseInterface
 {
@@ -92,7 +92,7 @@ abstract class AbstractPdoAdapter implements DatabaseInterface
 	 * 
 	 * @var ConnectionInterface|null
 	 */
-	protected ?ConnectionInterface $connection;
+	protected ?ConnectionInterface $connection = null;
 
 	/**
 	 * holds last prepared or executed statement

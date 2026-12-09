@@ -53,7 +53,7 @@ class LocalizedPhrases extends SimpleTemplateFilter implements SimpleTemplateFil
 
         $templateString = preg_replace_callback(
             '@\{!([a-z0-9_]+)(:(.*?))?}@i',
-            [$this, 'translatePhraseCallback'],
+            $this->translatePhraseCallback(...),
             $templateString
         );
     }

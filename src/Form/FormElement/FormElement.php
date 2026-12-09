@@ -20,7 +20,7 @@ use vxPHP\Template\SimpleTemplate;
 /**
  * abstract base class for "simple" form elements
  * 
- * @version 0.13.3 2026-06-11
+ * @version 0.13.4 2026-12-09
  * @author Gregor Kofler
  * 
  */
@@ -368,11 +368,9 @@ abstract class FormElement implements FormElementInterface
 	 */
 	public function isValid(): bool
     {
-		if(!isset($this->valid)) {
-            $this->valid = $this->applyValidators(
-                $this->applyModifiers((string) $this->getValue())
-            );
-		}
+		$this->valid ??= $this->applyValidators(
+            $this->applyModifiers((string) $this->getValue())
+        );
 
 		return $this->valid;
 	}

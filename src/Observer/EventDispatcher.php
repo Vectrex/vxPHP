@@ -13,7 +13,7 @@ namespace vxPHP\Observer;
 /**
  * simple dispatcher-listener implementation
  *
- * @version 0.4.4 2026-12-04
+ * @version 0.4.5 2026-12-09
  * @author Gregor Kofler
  *
  */
@@ -47,7 +47,7 @@ class EventDispatcher
 	 *
 	 * @var Event|null
      */
-	private	?Event $lastEvent;
+	private	?Event $lastEvent = null;
 
 	/**
 	 * singleton pattern
@@ -74,9 +74,7 @@ class EventDispatcher
 	 */
 	public static function getInstance(): self
     {
-		if(is_null(self::$instance)) {
-			self::$instance = new self();
-		}
+		self::$instance ??= new self();
 
 		return self::$instance;
 	}
@@ -99,7 +97,7 @@ class EventDispatcher
 			foreach($instance::getEventsToSubscribe() as $eventName => $parameters) {
 
 				$methodName	= array_shift($parameters);
-				$callable = array($instance, $methodName);
+				$callable = [$instance, $methodName];
 
 				foreach($this->registry[$eventName] as $priority => $subscribers) {
 
@@ -144,9 +142,7 @@ class EventDispatcher
 				$priority = 0;
 			}
 
-			if(!isset($this->registry[$eventName][$priority])) {
-				$this->registry[$eventName][$priority] = [];
-			}
+			$this->registry[$eventName][$priority] ??= [];
 
 			$this->registry[$eventName][$priority][] = [$instance, $methodName];
 
@@ -249,7 +245,7 @@ class EventDispatcher
 
 				// merge the sorted arrays into one
 
-				$this->sortedRegistry[$eventName] = call_user_func_array('array_merge', $this->registry[$eventName]);
+				$this->sortedRegistry[$eventName] = call_user_func_array(array_merge(...), $this->registry[$eventName]);
 			}
 		}
 

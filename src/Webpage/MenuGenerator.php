@@ -8,7 +8,6 @@
      * file that was distributed with this source code.
      */
 
-
     namespace vxPHP\Webpage;
 
     use vxPHP\Application\Application;
@@ -23,7 +22,7 @@
      * Wrapper class for rendering a menu
      *
      * @throws MenuGeneratorException
-     * @version 1.2.1, 2021-11-28
+     * @version 1.2.2 2026-12-09
      *
      * @author Gregor Kofler
      *
@@ -66,18 +65,6 @@
          */
         protected Menu $menu;
         /**
-         * class name of decorator to be used
-         *
-         * @var ?string
-         */
-        protected ?string $decorator;
-        /**
-         * level of menu in menu hierarchy
-         *
-         * @var ?integer
-         */
-        protected ?int $level;
-        /**
          * additional parameters passed to menu renderer
          *
          * @var ?array
@@ -100,7 +87,13 @@
          * @throws ApplicationException
          * @throws MenuGeneratorException
          */
-        public function __construct(Menu|string|null $menuOrId = null, ?int $level = null, bool $forceActiveMenu = false, ?string $decorator = null, mixed $renderArgs = null)
+        public function __construct(Menu|string|null $menuOrId = null, /**
+         * level of menu in menu hierarchy
+         */
+        protected ?int $level = null, bool $forceActiveMenu = false, /**
+         * class name of decorator to be used
+         */
+        protected ?string $decorator = null, mixed $renderArgs = null)
         {
             if ($menuOrId instanceof Menu) {
                 $this->menu = $menuOrId;
@@ -126,15 +119,11 @@
             }
 
             $this->pathSegments = $this->primePathSegments();
-            $this->level = $level;
-            $this->decorator = $decorator;
             $this->renderArgs = $renderArgs ?? [];
 
             // if $forceActiveMenu was initialized before, it will not be overwritten
 
-            if (is_null(self::$forceActiveMenu)) {
-                self::$forceActiveMenu = $forceActiveMenu;
-            }
+            self::$forceActiveMenu ??= $forceActiveMenu;
         }
 
         private function primePathSegments(): array

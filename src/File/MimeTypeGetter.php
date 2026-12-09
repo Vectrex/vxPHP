@@ -19,7 +19,7 @@ namespace vxPHP\File;
  * or alternative
  * 
  * @version 1.0 by Bartlomiej Pohl, 2008-09-24
- * @version 2.1.2 by Gregor Kofler, 2024-11-21
+ * @version 2.1.3 by Gregor Kofler, 2026-12-09
  * 
  * @author Bartlomiej Pohl <badek@gmx.de>
  * @author Gregor Kofler <info@gregorkofler.com>
@@ -1041,7 +1041,7 @@ class MimeTypeGetter {
 	 */
 	protected static function getTypeFinfoExt(string $file): string
     {
-		$type = (new \finfo(FILEINFO_MIME_TYPE))->file($file);
+		$type = new \finfo(FILEINFO_MIME_TYPE)->file($file);
 		return $type ?: self::getTypeFileExtList($file);
 	}
 	
@@ -1094,7 +1094,7 @@ class MimeTypeGetter {
 			throw new \RuntimeException("'Fileinfo' extension not found. Analyzing of buffers not supported.");
 		}
 
-		return (new \finfo(FILEINFO_MIME_TYPE))->buffer($buffer);
+		return new \finfo(FILEINFO_MIME_TYPE)->buffer($buffer);
 	}
 	
 	/**

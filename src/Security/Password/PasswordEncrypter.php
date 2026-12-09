@@ -15,7 +15,7 @@
  * @todo add options to enforce password requirements
  * 
  * @author Gregor Kofler, info@gregorkofler.com
- * @version 0.1.4 2025-01-13
+ * @version 0.1.5 2026-12-09
  */
 namespace vxPHP\Security\Password;
 
@@ -30,7 +30,7 @@ class PasswordEncrypter
 	 * 
 	 * @var integer
 	 */
-	private int $cost;
+	private readonly int $cost;
 
     /**
      * the constructor

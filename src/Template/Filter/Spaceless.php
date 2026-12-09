@@ -27,9 +27,7 @@ class Spaceless extends SimpleTemplateFilter implements SimpleTemplateFilterInte
     {
         $templateString = preg_replace_callback(
             '~<!--\s*{\s*spaceless\s*}\s*-->(.*?)<!--\s*{\s*endspaceless\s*}\s*-->~s',
-            static function($matches) {
-                return trim(preg_replace('~>\s+<~', '><', $matches[1]));
-            },
+            static fn($matches) => trim(preg_replace('~>\s+<~', '><', $matches[1])),
             $templateString
         );
 	}

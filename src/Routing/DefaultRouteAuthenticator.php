@@ -25,7 +25,7 @@
      * the auth attribute of the route
      *
      * @author Gregor Kofler, info@gregorkofler.com
-     * @version 0.3.2, 2026-07-11
+     * @version 0.3.3 2026-12-09
      *
      */
     class DefaultRouteAuthenticator implements RouteAuthenticatorInterface
@@ -43,9 +43,7 @@
          */
         public function authenticate(Route $route, ?UserInterface $user = null): bool
         {
-            if ($user === null) {
-                $user = Application::getInstance()->getCurrentUser();
-            }
+            $user ??= Application::getInstance()->getCurrentUser();
 
             // no user or no authenticated user?
 

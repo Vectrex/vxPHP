@@ -17,7 +17,7 @@ namespace vxPHP\Session;
  *
  * @author Gregor Kofler
  *
- * @version 0.3.0 2026-12-04
+ * @version 0.3.1 2026-12-09
  *
  */
 class NativeSessionStorage
@@ -30,7 +30,7 @@ class NativeSessionStorage
     /**
      * @var SessionDataBag
      */
-    private SessionDataBag $sessionDataBag;
+    private readonly SessionDataBag $sessionDataBag;
 
     /**
      * initialize storage mechanism

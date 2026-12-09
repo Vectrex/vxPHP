@@ -16,7 +16,7 @@ namespace vxPHP\Security\Password;
  * @author Martin Jansen,  Olivier Vanhoucke
  * @author Gregor Kofler
  * 
- * @version 1.2.2 2025-01-13
+ * @version 1.2.3 2026-12-09
  */
 
 class PasswordGenerator
@@ -89,30 +89,19 @@ class PasswordGenerator
      */
     public static function createFromLogin(string $login, string $type, int $key = 0): string
     {
-        switch($type) {
-            case 'reverse':
-                return strrev($login);
-            case 'shuffle':
-                return self::shuffle($login);
-            case 'xor':
-                return self::eXor($login, $key);
-            case 'rot13':
-                return str_rot13($login);
-            case 'rotx':
-                return self::rotx($login, $key);
-            case 'rotx++':
-                return self::rotxpp($login, $key);
-            case 'rotx--':
-                return self::rotxmm($login, $key);
-            case 'ascii_rotx':
-                return self::asciiRotx($login, $key);
-            case 'ascii_rotx++':
-                return self::asciiRotxpp($login, $key);
-            case 'ascii_rotx--':
-                return self::asciiRotxmm($login, $key);
-        }
-
-        throw new \RuntimeException(sprintf("Method '%s' not supported by createFromLogin.", $type));
+        return match ($type) {
+            'reverse' => strrev($login),
+            'shuffle' => self::shuffle($login),
+            'xor' => self::eXor($login, $key),
+            'rot13' => str_rot13($login),
+            'rotx' => self::rotx($login, $key),
+            'rotx++' => self::rotxpp($login, $key),
+            'rotx--' => self::rotxmm($login, $key),
+            'ascii_rotx' => self::asciiRotx($login, $key),
+            'ascii_rotx++' => self::asciiRotxpp($login, $key),
+            'ascii_rotx--' => self::asciiRotxmm($login, $key),
+            default => throw new \RuntimeException(sprintf("Method '%s' not supported by createFromLogin.", $type)),
+        };
     }
 
     /**

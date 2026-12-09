@@ -20,7 +20,7 @@ use vxPHP\Webpage\MenuEntry\DynamicMenuEntry;
  * manages a complete menu
  *
  * @author Gregor Kofler
- * @version 1.1.1 2021-11-28
+ * @version 1.1.2 2026-12-09
  */
 class Menu
 {
@@ -28,26 +28,6 @@ class Menu
      * the id of a menu which has no id explicitly set
      */
     public const string DEFAULT_ID = '__default__';
-
-    /**
-     * @var string
-     */
-    protected string $script;
-
-    /**
-     * @var string
-     */
-    protected string $type;
-
-    /**
-     * @var string|null
-     */
-    protected ?string $id;
-
-    /**
-     * @var string|null
-     */
-    protected ?string $serviceId;
 
     /**
      * @var string|null
@@ -100,12 +80,8 @@ class Menu
      */
     protected \stdClass $attributes;
 
-    public function __construct(string $script, ?string $id = null, string $type = 'static', ?string $serviceId = null)
+    public function __construct(protected string $script, protected ?string $id = null, protected string $type = 'static', protected ?string $serviceId = null)
     {
-        $this->script = $script;
-        $this->id = $id;
-        $this->type = $type;
-        $this->serviceId = $serviceId;
         $this->attributes = new \stdClass();
     }
 

@@ -14,7 +14,7 @@ use vxPHP\Database\ConnectionInterface;
 /**
  * @author Gregor Kofler, info@gregorkofler.com
  * 
- * @version 0.3.4, 2025-01-13
+ * @version 0.3.5 2026-12-09
  */
 class Propel2ConnectionWrapper implements ConnectionInterface
 {
@@ -201,7 +201,7 @@ class Propel2ConnectionWrapper implements ConnectionInterface
         $stmt->execute();
 
         if(count($args)) {
-            call_user_func_array([$stmt, 'setFetchMode'], $args);
+            call_user_func_array($stmt->setFetchMode(...), $args);
         }
 
         return $stmt;

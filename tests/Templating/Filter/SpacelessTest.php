@@ -40,7 +40,7 @@ class SpacelessTest extends TestCase
     #[DataProvider('templateSamples')]
     public function testApply($previous, $after): void
     {
-        (new Spaceless())->apply($previous);
+        new Spaceless()->apply($previous);
         $this->assertEquals($after, $previous);
     }
 }

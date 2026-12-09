@@ -53,7 +53,7 @@ class ButtonElement extends InputElement
     {
 		$type = strtolower($type);
 
-		if(in_array($type, array('button', 'submit', 'reset'))) {
+		if(in_array($type, ['button', 'submit', 'reset'])) {
 			parent::setType($type);
 		}
 
@@ -79,7 +79,7 @@ class ButtonElement extends InputElement
 	public function render($force = false): string
     {
 		if(empty($this->html) || $force) {
-			$attr = array();
+			$attr = [];
 			foreach($this->attributes as $k => $v) {
 				$attr[] = "$k='$v'";
 			}

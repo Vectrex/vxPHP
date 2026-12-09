@@ -17,7 +17,7 @@ use vxPHP\Image\Exception\ImageModifierException;
  * implements ImageModfier for Imagick
  *
  * @author Gregor Kofler
- * @version 0.4.1 2025-01-13
+ * @version 0.4.2 2026-12-09
  *
  * @todo improve grayscale conversion
  *
@@ -27,7 +27,7 @@ class ImageMagick extends ImageModifier
     /**
      * @var \stdClass
      */
-    private \stdClass $src;
+    private readonly \stdClass $src;
 
     /**
      *

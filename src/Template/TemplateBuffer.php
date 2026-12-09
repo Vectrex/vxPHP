@@ -21,7 +21,7 @@ use vxPHP\Controller\Controller;
  * capturing the output buffer
  *
  * @author Gregor Kofler
- * @version 1.1.2 2026-06-08
+ * @version 1.1.3 2026-12-09
  *
  * @package vxPHP\Template
  */
@@ -72,7 +72,7 @@ class TemplateBuffer extends \stdClass
         $namespaces = explode('\\', ltrim(str_replace('/', '\\', $controllerPath), '/\\'));
 
         if($namespaces[0]) {
-            $controller = '\\Controller\\'. implode('\\', array_map('ucfirst', $namespaces)) . 'Controller';
+            $controller = '\\Controller\\'. implode('\\', array_map(ucfirst(...), $namespaces)) . 'Controller';
         }
 
         else {

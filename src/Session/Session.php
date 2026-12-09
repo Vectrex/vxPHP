@@ -15,7 +15,7 @@ namespace vxPHP\Session;
  * 
  *  @author Gregor Kofler
  *  
- *  @version 0.2.0 2022-06-10
+ *  @version 0.2.1 2026-12-09
  */
 class Session
 {
@@ -27,9 +27,7 @@ class Session
 	 */
 	public static function init(): void
     {
-		if(is_null(self::$storage)) {
-			self::$storage = new NativeSessionStorage();
-		}
+		self::$storage ??= new NativeSessionStorage();
 
 		self::$storage->start();
 	}

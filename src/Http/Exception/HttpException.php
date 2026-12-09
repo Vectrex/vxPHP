@@ -13,20 +13,10 @@ namespace vxPHP\Http\Exception;
 /**
  * @author Gregor Kofler
  *
- * @version 0.1.3 2022-10-26
+ * @version 0.1.4 2026-12-09
  */
 class HttpException extends \RuntimeException
 {
-    /**
-     * @var integer
-     */
-	private int $httpStatusCode;
-	
-    /**
-     * @var array
-     */
-	private array $headers;
-
     /**
      * create an exception enriched with additional HTTP status information
      * this allows handling of HTTP errors with a custom exception handler
@@ -37,11 +27,8 @@ class HttpException extends \RuntimeException
      * @param integer $code
      * @param \Exception|null $previous
      */
-	public function __construct(int $httpStatusCode, string $message = '', array $headers = [], int $code = 0, ?\Exception $previous = null)
+	public function __construct(private readonly int $httpStatusCode, string $message = '', private readonly array $headers = [], int $code = 0, ?\Exception $previous = null)
     {
-		$this->httpStatusCode = $httpStatusCode;
-		$this->headers = $headers;
-
 		parent::__construct($message, $code, $previous);
 	}
 

@@ -27,14 +27,14 @@ class TextToLinks extends SimpleTemplateFilter implements SimpleTemplateFilterIn
      *
      * @var ?boolean
      */
-    private ?bool $showProtocol;
+    private ?bool $showProtocol = null;
 
     /**
      * current encoding of website, returned by Application
      *
      * @var ?string
      */
-    private ?string $encoding;
+    private ?string $encoding = null;
 
     /**
      * (non-PHPdoc)
@@ -49,13 +49,13 @@ class TextToLinks extends SimpleTemplateFilter implements SimpleTemplateFilterIn
 
         $templateString = preg_replace_callback(
             '~(^|\s|>|<a [^>]*?>.*?)' . Rex::URI_STRICT . '(<|\s|$)~i',
-            [$this, 'urlAnchors'],
+            $this->urlAnchors(...),
             $templateString
         );
 
         $templateString = preg_replace_callback(
             '~(<a [^>]*?>.*?|)(' . Rex::EMAIL . ')([^<]*</a>|)~i',
-            [$this, 'obfuscatedMailAnchors'],
+            $this->obfuscatedMailAnchors(...),
             $templateString
         );
     }

@@ -13,7 +13,7 @@ class SimpleTemplateTest extends TestCase
         $template = new SimpleTemplate();
         $template->setRawContents('<p><?= $this->date->format("Y-m-d") ?></p>');
         $template->assign('date', new \DateTime());
-        $this->assertEquals('<p>' . (new \DateTime())->format('Y-m-d') . '</p>', $template->display([]));
+        $this->assertEquals('<p>' . new \DateTime()->format('Y-m-d') . '</p>', $template->display([]));
         $template->setRawContents('<?= $this->a ?>#<?= $this->b ?>#<?= $this->c ?>#<?= $this->a ?>');
         $template->assign(['a' => 'A', 'b' => 'B', 'c' => 'C']);
         $this->assertEquals('A#B#C#A', $template->display([]));
@@ -41,7 +41,7 @@ class SimpleTemplateTest extends TestCase
     public function testBlockPreceededByNonWhitespaceException(): void
     {
         $this->expectException(SimpleTemplateException::class);
-        $this->expectExceptionMessage('First extend directive preceeded by non-whitespace characters.');
+        $this->expectExceptionMessage('First extend directive preceded by non-whitespace characters.');
 
         $template = new SimpleTemplate();
         $template->setRawContents('<div><!-- {extend: parent.php@content }--></div>');

@@ -21,16 +21,14 @@ namespace vxPHP\Http;
  *
  * @author Jean-François Simon <contact@jfsimon.fr>
  */
-class AcceptHeaderItem
+class AcceptHeaderItem implements \Stringable
 {
-    private string $value;
     private float $quality = 1.0;
     private int $index = 0;
     private array $attributes = [];
 
-    public function __construct(string $value, array $attributes = [])
+    public function __construct(private string $value, array $attributes = [])
     {
-        $this->value = $value;
         foreach ($attributes as $name => $v) {
             $this->setAttribute($name, $v);
         }
@@ -58,7 +56,7 @@ class AcceptHeaderItem
      *
      * @return string
      */
-    public function __toString()
+    public function __toString(): string
     {
         $string = $this->value.($this->quality < 1 ? ';q='.$this->quality : '');
         if (\count($this->attributes) > 0) {

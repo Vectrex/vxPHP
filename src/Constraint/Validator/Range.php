@@ -19,7 +19,7 @@ use vxPHP\Constraint\AbstractConstraint;
  * integer or a string representing either; scientific notation is
  * not supported
  *
- * @version 0.1.3 2026-06-11
+ * @version 0.1.4 2026-12-09
  * @author Gregor Kofler
  */
 class Range extends AbstractConstraint
@@ -27,7 +27,7 @@ class Range extends AbstractConstraint
     /**
      * @var bool
      */
-    private bool $exclusive;
+    private readonly bool $exclusive;
 
     /**
      * Range constructor.

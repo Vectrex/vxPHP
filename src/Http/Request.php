@@ -32,7 +32,7 @@ use vxPHP\Http\Exception\SuspiciousOperationException;
  *
  * @author Fabien Potencier <fabien@symfony.com>
  */
-class Request
+class Request implements \Stringable
 {
     public const int HEADER_FORWARDED = 0b00001; // When using RFC 7239
     public const int HEADER_X_FORWARDED_FOR = 0b00010;
@@ -361,17 +361,13 @@ class Request
             $server['PHP_AUTH_PW'] = $components['pass'];
         }
 
-        if (!isset($components['path'])) {
-            $components['path'] = '/';
-        }
+        $components['path'] ??= '/';
 
         switch (strtoupper($method)) {
             case 'POST':
             case 'PUT':
             case 'DELETE':
-                if (!isset($server['CONTENT_TYPE'])) {
-                    $server['CONTENT_TYPE'] = 'application/x-www-form-urlencoded';
-                }
+                $server['CONTENT_TYPE'] ??= 'application/x-www-form-urlencoded';
                 // no break
             case 'PATCH':
                 $request = $parameters;
@@ -496,7 +492,7 @@ class Request
      *
      * @return string The request
      */
-    public function __toString()
+    public function __toString(): string
     {
         $content = $this->getContent();
 
@@ -609,9 +605,7 @@ class Request
      */
     public static function setTrustedHosts(array $hostPatterns): void
     {
-        self::$trustedHostPatterns = array_map(static function ($hostPattern) {
-            return sprintf('{%s}i', $hostPattern);
-        }, $hostPatterns);
+        self::$trustedHostPatterns = array_map(static fn($hostPattern) => sprintf('{%s}i', $hostPattern), $hostPatterns);
         // we need to reset trusted hosts on trusted host patterns change
         self::$trustedHosts = [];
     }
@@ -780,9 +774,7 @@ class Request
      */
     public function getPathInfo(): string
     {
-        if (null === $this->pathInfo) {
-            $this->pathInfo = $this->preparePathInfo();
-        }
+        $this->pathInfo ??= $this->preparePathInfo();
 
         return $this->pathInfo;
     }
@@ -801,9 +793,7 @@ class Request
      */
     public function getBasePath(): string
     {
-        if (null === $this->basePath) {
-            $this->basePath = $this->prepareBasePath();
-        }
+        $this->basePath ??= $this->prepareBasePath();
 
         return $this->basePath;
     }
@@ -820,9 +810,7 @@ class Request
      */
     public function getBaseUrl(): string
     {
-        if (null === $this->baseUrl) {
-            $this->baseUrl = $this->prepareBaseUrl();
-        }
+        $this->baseUrl ??= $this->prepareBaseUrl();
 
         return $this->baseUrl;
     }
@@ -933,9 +921,7 @@ class Request
      */
     public function getRequestUri(): string
     {
-        if (null === $this->requestUri) {
-            $this->requestUri = $this->prepareRequestUri();
-        }
+        $this->requestUri ??= $this->prepareRequestUri();
 
         return $this->requestUri;
     }
@@ -1306,9 +1292,7 @@ class Request
      */
     public function getRequestFormat(?string $default = 'html'): ?string
     {
-        if (null === $this->format) {
-            $this->format = $this->attributes->get('_format');
-        }
+        $this->format ??= $this->attributes->get('_format');
 
         return $this->format ?? $default;
     }
@@ -1767,7 +1751,7 @@ class Request
         // If using mod_rewrite or ISAPI_Rewrite strip the script filename
         // out of baseUrl. $pos !== 0 makes sure it is not matching a value
         // from PATH_INFO or QUERY_STRING
-        if ((false !== $pos = strpos($requestUri, $baseUrl)) && 0 !== $pos && strlen($requestUri) >= strlen($baseUrl)) {
+        if ((false !== $pos = strpos($requestUri, (string) $baseUrl)) && 0 !== $pos && strlen($requestUri) >= strlen($baseUrl)) {
             $baseUrl = substr($requestUri, 0, $pos + strlen($baseUrl));
         }
 
@@ -1888,7 +1872,7 @@ class Request
             $request = (self::$requestFactory)($query, $request, $attributes, $cookies, $files, $server, $content);
 
             if (!$request instanceof self) {
-                throw new \LogicException(sprintf("The Request factory must return an instance of '%s'.", __CLASS__));
+                throw new \LogicException(sprintf("The Request factory must return an instance of '%s'.", self::class));
             }
 
             return $request;
@@ -1992,9 +1976,7 @@ class Request
                 unset($clientIps[$key]);
 
                 // Fallback to this when the client IP falls into the range of trusted proxies
-                if (null === $firstTrustedIp) {
-                    $firstTrustedIp = $clientIp;
-                }
+                $firstTrustedIp ??= $clientIp;
             }
         }
 

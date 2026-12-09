@@ -15,16 +15,16 @@ namespace vxPHP\Database;
  *
  * @author Gregor Kofler, info@gregorkofler.com
  *
- * @version 1.12.3, 2024-11-21
+ * @version 1.12.4 2026-12-09
  */
-class PDOConnection extends \PDO implements ConnectionInterface
+class PDOConnection extends \PDO implements ConnectionInterface, \Stringable
 {
     /**
      * the name of the connection
      *
      * @var string|null
      */
-    protected ?string $name;
+    protected ?string $name = null;
 
     /**
      * since \PDO doesn't provide a simple way to determine the name
@@ -32,7 +32,7 @@ class PDOConnection extends \PDO implements ConnectionInterface
      *
      * @var string|null
      */
-    protected ?string $dbName;
+    protected ?string $dbName = null;
 
     /**
      * PDOConnection constructor.
@@ -52,7 +52,7 @@ class PDOConnection extends \PDO implements ConnectionInterface
      *
      * @return string
      */
-    public function __toString()
+    public function __toString(): string
     {
         return (string) $this->name;
     }

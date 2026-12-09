@@ -15,14 +15,15 @@ namespace vxPHP\Application\Locale;
  * @author Gregor Kofler
  * @todo currently a stub
  *
- * @version 0.4.0 2021-11-26
+ * @version 0.4.1 2026-12-09
  *
  */
-class Locale
+class Locale implements \Stringable
 {
-	private string $localeId;
+	private readonly string $localeId;
 
-	public function __toString() {
+	public function __toString(): string
+    {
 		return $this->localeId;
 	}
 

@@ -27,7 +27,7 @@ class Menus implements XmlParserInterface
     /**
      * @var \StdClass|null
      */
-    private ?\StdClass $site;
+    private readonly ?\StdClass $site;
 
     public function __construct(Config $config)
     {
@@ -49,7 +49,7 @@ class Menus implements XmlParserInterface
 
         $menus = [];
 
-        foreach ((new \DOMXPath($node->ownerDocument))->query('menu', $node) as $menu) {
+        foreach (new \DOMXPath($node->ownerDocument)->query('menu', $node) as $menu) {
 
             $id = $menu->getAttribute('id') ?: Menu::DEFAULT_ID;
 
@@ -208,7 +208,7 @@ class Menus implements XmlParserInterface
 
                 $menu->appendEntry($e);
 
-                $submenu = (new \DOMXPath($entry->ownerDocument))->query('menu', $entry);
+                $submenu = new \DOMXPath($entry->ownerDocument)->query('menu', $entry);
 
                 if($submenu->length) {
                     $e->appendMenu($this->parseMenu($submenu->item(0)));

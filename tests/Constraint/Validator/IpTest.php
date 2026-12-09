@@ -73,14 +73,14 @@ class IpTest extends TestCase
     public function testNullIsInvalid(): void
     {
 
-        $this->assertFalse((new Ip())->validate(null));
+        $this->assertFalse(new Ip()->validate(null));
 
     }
 
     public function testEmptyStringIsInvalid(): void
     {
 
-        $this->assertFalse((new Ip())->validate(''));
+        $this->assertFalse(new Ip()->validate(''));
 
     }
 

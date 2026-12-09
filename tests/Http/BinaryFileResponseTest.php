@@ -336,11 +336,8 @@ class BinaryFileResponseTest extends TestCase
 
 class FakeFile extends FilesystemFile
 {
-    private string $realpath;
-
-    public function __construct($realpath)
+    public function __construct(private readonly string $realpath)
     {
-        $this->realpath = $realpath;
         $this->fileInfo = new FakeFileInfo();
     }
 

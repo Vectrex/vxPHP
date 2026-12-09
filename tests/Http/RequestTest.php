@@ -1955,9 +1955,7 @@ class RequestTest extends TestCase
 
     public function testFactory(): void
     {
-        Request::setFactory(static function () {
-            return new NewRequest();
-        });
+        Request::setFactory(static fn() => new NewRequest());
 
         $this->assertEquals('foo', Request::create('/')->getFoo());
 
@@ -2144,9 +2142,7 @@ class RequestTest extends TestCase
     #[DataProvider('nonstandardRequestsData')]
     public function testNonstandardRequests($requestUri, $queryString, $expectedPathInfo, $expectedUri, $expectedBasePath = '', $expectedBaseUrl = null): void
     {
-        if (null === $expectedBaseUrl) {
-            $expectedBaseUrl = $expectedBasePath;
-        }
+        $expectedBaseUrl ??= $expectedBasePath;
 
         $server = [
             'HTTP_HOST' => 'host:8080',

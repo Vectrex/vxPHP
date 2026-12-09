@@ -15,7 +15,6 @@ use vxPHP\Webpage\MenuEntry\MenuEntry;
 
 abstract class MenuRenderer implements MenuRendererInterface
 {
-	protected Menu $menu;
 	protected array $parameters = [];
 
     /**
@@ -23,10 +22,7 @@ abstract class MenuRenderer implements MenuRendererInterface
      *
      * @param Menu $menu
      */
-	public function __construct(Menu $menu)
-    {
-		$this->menu = $menu;
-	}
+	public function __construct(protected Menu $menu) {}
 
     /**
      * /* (non-PHPdoc)
@@ -45,7 +41,7 @@ abstract class MenuRenderer implements MenuRendererInterface
      * @param array $parameters
      * @return MenuRenderer
 	 */
-	public function setParameters(array $parameters): MenuRenderer
+	public function setParameters(array $parameters): self
     {
 		$this->parameters = $parameters;
 		return $this;

@@ -90,19 +90,19 @@ class EmailTest extends TestCase
     public function testValidEmails($value): void
     {
         //$this->assertTrue(true);
-        $this->assertTrue((new Email())->validate($value), sprintf('%s is a valid e-mail address.', $value));
+        $this->assertTrue(new Email()->validate($value), sprintf('%s is a valid e-mail address.', $value));
     }
 
     #[DataProvider('validEmailStringsNotAccepted')]
     public function testValidEmailsToError($value): void
     {
-        $this->assertFalse((new Email())->validate($value), sprintf('%s is a valid e-mail address which should NOT be matched.', $value));
+        $this->assertFalse(new Email()->validate($value), sprintf('%s is a valid e-mail address which should NOT be matched.', $value));
     }
 
     #[DataProvider('invalidEmailStrings')]
     public function testInvalidEmails($value): void
     {
         //$this->assertTrue(true);
-        $this->assertFalse((new Email())->validate($value), sprintf('%s is an invalid e-mail address.', $value));
+        $this->assertFalse(new Email()->validate($value), sprintf('%s is an invalid e-mail address.', $value));
     }
 }

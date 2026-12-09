@@ -20,7 +20,7 @@ use vxPHP\Application\Application;
  * in addition allowing only future dates can be configured
  * handles currently dates in german, us and iso style
  * 
- * @version 0.3.3 2021-11-28
+ * @version 0.3.4 2026-12-09
  * @author Gregor Kofler
  */
 class Date extends AbstractConstraint
@@ -30,7 +30,7 @@ class Date extends AbstractConstraint
 	 * 
 	 * @var Locale
      */
-	private Locale $locale;
+	private readonly Locale $locale;
 	
 	/**
 	 * only dates after this date are considered valid

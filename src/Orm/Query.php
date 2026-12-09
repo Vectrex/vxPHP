@@ -18,15 +18,10 @@ use vxPHP\Database\DatabaseInterface;
  * abstract class for ORM queries
  *
  * @author Gregor Kofler
- * @version 0.4.2 2025-01-13
+ * @version 0.4.3 2026-12-09
  */
 abstract class Query implements QueryInterface
 {
-    /**
-     * @var DatabaseInterface
-     */
-    protected DatabaseInterface $dbConnection;
-
     /**
      * character for quoting identifiers
      *
@@ -35,26 +30,24 @@ abstract class Query implements QueryInterface
     protected string $quoteChar;
 
     protected array $columns = [];
-    protected ?string $table;
-    protected ?string $alias;
+    protected ?string $table = null;
+    protected ?string $alias = null;
     protected array $innerJoins = [];
     protected array $whereClauses = [];
     protected array $columnSorts = [];
     protected array $valuesToBind = [];
-    protected ?string $sql;
-    protected ?string $lastQuerySql;
+    protected ?string $sql = null;
+    protected ?string $lastQuerySql = null;
 
     /**
      * provide initial database connection
      *
      * @param DatabaseInterface $dbConnection
      */
-    public function __construct(DatabaseInterface $dbConnection)
+    public function __construct(protected DatabaseInterface $dbConnection)
     {
-        $this->dbConnection = $dbConnection;
-
-        if (defined(get_class($dbConnection) . '::QUOTE_CHAR')) {
-            $this->quoteChar = $dbConnection::QUOTE_CHAR;
+        if (defined($this->dbConnection::class . '::QUOTE_CHAR')) {
+            $this->quoteChar = $this->dbConnection::QUOTE_CHAR;
         } else {
             $this->quoteChar = ' ';
         }

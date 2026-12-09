@@ -17,9 +17,9 @@ use vxPHP\Security\Password\PasswordEncrypter;
  * wraps authentication and role assignment
  * 
  * @author Gregor Kofler, info@gregorkofler.com
- * @version 2.2.0 2023-01-08
+ * @version 2.2.1 2026-12-09
  */
-class User implements UserInterface
+class User implements UserInterface, \Stringable
 {
 	/**
 	 * name of user
@@ -96,7 +96,7 @@ class User implements UserInterface
 	 *
 	 * @return string
 	 */
-	public function __toString()
+	public function __toString(): string
     {
 		return $this->username;
 	}

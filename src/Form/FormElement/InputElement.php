@@ -17,7 +17,7 @@ use vxPHP\Template\Exception\SimpleTemplateException;
 /**
  * generic input element
  *
- * @version 0.11.3 2021-11-29
+ * @version 0.11.4 2026-12-09
  * @author Gregor Kofler
  */
 class InputElement extends FormElement
@@ -29,9 +29,7 @@ class InputElement extends FormElement
      */
     public function getType(): string
     {
-        if (!isset($this->attributes['type'])) {
-            $this->attributes['type'] = 'text';
-        }
+        $this->attributes['type'] ??= 'text';
         return $this->attributes['type'];
     }
 
@@ -67,9 +65,7 @@ class InputElement extends FormElement
             if ($this->template) {
                 parent::render();
             } else {
-                if (!isset($this->attributes['type'])) {
-                    $this->attributes['type'] = 'text';
-                }
+                $this->attributes['type'] ??= 'text';
 
                 $attr = [];
 

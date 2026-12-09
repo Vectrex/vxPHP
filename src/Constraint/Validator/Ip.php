@@ -15,7 +15,7 @@ use vxPHP\Constraint\AbstractConstraint;
 /**
  * check string whether it matches IPv4 or IPv6 address
  * 
- * @version 0.1.3 2022-06-12
+ * @version 0.1.4 2026-12-09
  * @author Gregor Kofler
  */
 class Ip extends AbstractConstraint
@@ -25,7 +25,7 @@ class Ip extends AbstractConstraint
 	 * 
 	 * @var integer|null
      */
-	private ?int $flags;
+	private readonly ?int $flags;
 
 	/**
 	 * set type of validation

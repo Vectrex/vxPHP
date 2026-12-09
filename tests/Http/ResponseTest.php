@@ -963,12 +963,12 @@ class ResponseTest extends TestCase
 
     protected function createDateTimeNow(): \DateTime
     {
-        return (new \DateTime())->setTimestamp(time());
+        return new \DateTime()->setTimestamp(time());
     }
 
     protected function createDateTimeImmutableNow(): \DateTimeImmutable
     {
-        return (new \DateTimeImmutable())->setTimestamp(time());
+        return new \DateTimeImmutable()->setTimestamp(time());
     }
 
     protected function provideResponse(): Response
@@ -1042,7 +1042,7 @@ class ResponseTest extends TestCase
     }
 }
 
-class StringableObject
+class StringableObject implements \Stringable
 {
     public function __toString(): string
     {

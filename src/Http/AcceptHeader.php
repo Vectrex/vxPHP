@@ -24,7 +24,7 @@ namespace vxPHP\Http;
  *
  * @author Jean-François Simon <contact@jfsimon.fr>
  */
-class AcceptHeader
+class AcceptHeader implements \Stringable
 {
     /**
      * @var AcceptHeaderItem[]
@@ -75,7 +75,7 @@ class AcceptHeader
      *
      * @return string
      */
-    public function __toString()
+    public function __toString(): string
     {
         return implode(',', $this->items);
     }
@@ -139,9 +139,7 @@ class AcceptHeader
      */
     public function filter(string $pattern): AcceptHeader
     {
-        return new self(array_filter($this->items, static function (AcceptHeaderItem $item) use ($pattern) {
-            return preg_match($pattern, $item->getValue());
-        }));
+        return new self(array_filter($this->items, static fn(AcceptHeaderItem $item) => preg_match($pattern, $item->getValue())));
     }
 
     /**

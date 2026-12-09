@@ -22,7 +22,7 @@ use vxPHP\Image\ImageModifierFactory;
  * This filter replaces images which are set to specific sizes by optimized resized images in caches
  * in addition cropping and turning into B/W can be added to the src attribute of the image
  *
- * @version 1.7.1 2025-01-15
+ * @version 1.7.2 2026-12-09
  * @author Gregor Kofler
  *
  * @todo parse inline url() style rule
@@ -41,8 +41,8 @@ class ImageCache extends SimpleTemplateFilter implements SimpleTemplateFilterInt
     {
         $templateString = preg_replace_callback_array(
             [
-                '~<img\s+[^>]*src=(["\'])(.*?)\1.*?>~is' => [$this, 'imgSrcCallback'],
-                '~<(?:img|source)\s+[^>]*srcset=(["\'])(.*?)\1.*?>~is' => [$this, 'imgSrcsetCallback']
+                '~<img\s+[^>]*src=(["\'])(.*?)\1.*?>~is' => $this->imgSrcCallback(...),
+                '~<(?:img|source)\s+[^>]*srcset=(["\'])(.*?)\1.*?>~is' => $this->imgSrcsetCallback(...)
             ],
             $templateString
         );

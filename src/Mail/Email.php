@@ -20,7 +20,7 @@
      *
      * no validation of email addresses is performed
      *
-     * @version 0.6.4 2026-06-11
+     * @version 0.6.5 2026-12-09
      */
     class Email
     {
@@ -49,7 +49,7 @@
         /**
          * @var string
          */
-        private string $encoding;
+        private readonly string $encoding;
 
         /**
          * the message body
@@ -361,7 +361,7 @@
                 'From' => $this->sender,
                 'Return-Path' => $this->sender,
                 'Reply-To' => $this->sender,
-                'Date' => (new \DateTime())->format('r'),
+                'Date' => new \DateTime()->format('r'),
                 'Message-ID' => '<' . sha1(microtime()) . '@' . substr($this->sender, strpos($this->sender, '@') + 1) . '>',
                 'User-Agent' => 'vxPHP SmtpMailer',
                 'X-Mailer' => 'PHP' . PHP_VERSION,

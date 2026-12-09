@@ -63,7 +63,7 @@ class Psr4
 	public function register(bool $prepend = false): void
     {
 		spl_autoload_register(
-			[$this, 'loadClass'],
+			$this->loadClass(...),
 			true,
 			$prepend
 		);
@@ -76,7 +76,7 @@ class Psr4
 	 */
 	public function unregister(): void
     {
-		spl_autoload_unregister([$this, 'loadClass']);
+		spl_autoload_unregister($this->loadClass(...));
 	}
 
 	/**
@@ -110,9 +110,7 @@ class Psr4
 
 		// initialize the namespace prefix array if needed
 
-		if (!isset($this->prefixes[$prefix])) {
-			$this->prefixes[$prefix] = [];
-		}
+		$this->prefixes[$prefix] ??= [];
 
 		// normalize each base dir with a trailing separator
 		
@@ -221,7 +219,7 @@ class Psr4
     {
 		// reset debug info
 
-		$this->debug = array('Loading ' . $class);
+		$this->debug = ['Loading ' . $class];
 	
 		// is class mapped to file
 

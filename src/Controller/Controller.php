@@ -21,7 +21,7 @@ use vxPHP\Routing\Route;
  *
  * @author Gregor Kofler
  *
- * @version 0.8.5 2026-12-04
+ * @version 0.8.6 2026-12-09
  *
  */
 abstract class Controller
@@ -37,11 +37,6 @@ abstract class Controller
 	 * @var \vxPHP\Routing\Route|null
      */
 	protected ?Route $route = null;
-	
-	/**
-	 * @var array
-	 */
-	protected array $parameters;
 
 	/**
 	 * @var string
@@ -58,10 +53,8 @@ abstract class Controller
      * @param Route|null $route
      * @param array $parameters
      */
-	public function __construct(?Route $route = null, array $parameters = [])
+	public function __construct(?Route $route = null, protected array $parameters = [])
     {
-		$this->parameters = $parameters;
-
 		// save route reference
 
         if($route) {

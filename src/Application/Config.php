@@ -19,7 +19,7 @@ use vxPHP\Webpage\Menu\Menu;
  * creates a configuration singleton by parsing an XML configuration
  * file
  *
- * @version 3.2.1 2021-12-01
+ * @version 3.2.2 2026-12-09
  */
 class Config {
 	/**
@@ -154,7 +154,7 @@ class Config {
 
         foreach (glob (__DIR__ . '/Config/Parser/Xml/*.php') as $filename) {
             $className = basename($filename, '.php');
-            $sectionName = substr(preg_replace_callback('/([A-Z])/', static function ($match) { return '_' . strtolower($match[1]); }, $className), 1);
+            $sectionName = substr(preg_replace_callback('/([A-Z])/', static fn($match) => '_' . strtolower($match[1]), $className), 1);
             $this->parserClasses[$sectionName] = __NAMESPACE__ . '\\Config\\Parser\\Xml\\' . $className;
         }
 
@@ -212,7 +212,7 @@ class Config {
 
 		$this->parsedXmlFiles[] = $filepath;
 
-		$includes = (new \DOMXPath($doc))->query('//include');
+		$includes = new \DOMXPath($doc)->query('//include');
 
 		foreach($includes as $node) {
 

@@ -17,7 +17,7 @@ use vxPHP\Session\Session;
  * simple wrapper for CSRF token management
  *  
  * @author Gregor Kofler
- * @version 0.4.1 2021-11-28
+ * @version 0.4.2 2026-12-09
  */
 class CsrfTokenManager
 {
@@ -25,9 +25,7 @@ class CsrfTokenManager
 	/**
 	 * @var CsrfTokenSessionStorage
 	 */
-	private CsrfTokenSessionStorage $storage;
-	
-	private int $tokenLength;
+	private readonly CsrfTokenSessionStorage $storage;
 
 	/**
 	 * create a CSRF provider by combining session storage with token generation
@@ -36,10 +34,9 @@ class CsrfTokenManager
 	 * 
 	 * @param integer $tokenLength
 	 */
-	public function __construct(int $tokenLength = 32)
+	public function __construct(private readonly int $tokenLength = 32)
     {
 		$this->storage = new CsrfTokenSessionStorage(Session::getSessionDataBag());
-		$this->tokenLength = $tokenLength;
 	}
 
     /**

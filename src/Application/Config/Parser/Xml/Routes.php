@@ -85,7 +85,7 @@ class Routes implements XmlParserInterface
                 $namespaces = explode('\\', ltrim(str_replace('/', '\\', $controller), '/\\'));
 
                 if(count($namespaces) && $namespaces[0]) {
-                    $parameters['controller'] = '\\Controller\\'. implode('\\', array_map('ucfirst', $namespaces)) . 'Controller';
+                    $parameters['controller'] = '\\Controller\\'. implode('\\', array_map(ucfirst(...), $namespaces)) . 'Controller';
                 }
                 else {
                     throw new ConfigException(sprintf("Controller string '%s' cannot be parsed.", $controller));

@@ -23,7 +23,7 @@
      *
      * @author Gregor Kofler
      *
-     * @version 1.1.6 2025-01-13
+     * @version 1.1.7 2026-12-09
      */
     class FilesystemFile implements PublisherInterface, FilesystemFileInterface
     {
@@ -62,9 +62,7 @@
          */
         public static function getInstance(string $path): self
         {
-            if (!isset(self::$instances[$path])) {
-                self::$instances[$path] = new self($path);
-            }
+            self::$instances[$path] ??= new self($path);
             return self::$instances[$path];
         }
 
@@ -385,9 +383,7 @@
 
                 foreach ($glob as $f) {
                     if (!is_dir($f)) {
-                        if (!isset(self::$instances[$f])) {
-                            self::$instances[$f] = new self($f);
-                        }
+                        self::$instances[$f] ??= new self($f);
 
                         $files[] = self::$instances[$f];
                     }

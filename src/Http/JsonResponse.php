@@ -19,7 +19,7 @@ namespace vxPHP\Http;
  *
  * @see https://www.owasp.org/index.php/OWASP_AJAX_Security_Guidelines#Always_return_JSON_with_an_Object_on_the_outside
  *
- * @version 0.2.2
+ * @version 0.2.3
  * @author Igor Wiedler <igor@wiedler.ch>, Gregor Kofler
  */
 class JsonResponse extends Response
@@ -43,9 +43,7 @@ class JsonResponse extends Response
     {
         parent::__construct('', $status, $headers);
 
-        if (null === $data) {
-            $data = new \ArrayObject();
-        }
+        $data ??= new \ArrayObject();
 
         $json ? $this->setJson($data) : $this->setData($data);
     }
@@ -120,7 +118,7 @@ class JsonResponse extends Response
         try {
             $data = json_encode($data, $this->encodingOptions);
         } catch (\Exception $e) {
-            if ('Exception' === \get_class($e) && str_starts_with($e->getMessage(), 'Failed calling ')) {
+            if ('Exception' === $e::class && str_starts_with($e->getMessage(), 'Failed calling ')) {
                 throw $e->getPrevious() ?: $e;
             }
             throw $e;

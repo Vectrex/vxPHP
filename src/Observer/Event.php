@@ -15,35 +15,33 @@ namespace vxPHP\Observer;
  * the Event instance wraps both the
  * object which served the event and additional data
  * 
- * @version 0.1.2 2025-01-13
+ * @version 0.1.3 2026-12-09
  * @author Gregor Kofler
  */
-abstract class Event
+abstract class Event implements \Stringable
 {
 	/**
-	 * name of event
-	 * @var string
-	 */
-	private	string $name;
-	
-	/**
-	 * instance which publishes event
-	 * @var PublisherInterface
-	 */
-	private PublisherInterface $publisher;
-
-	public function __construct($eventName, PublisherInterface $publisher)
+     * @param string $eventName
+     */
+    public function __construct(
+        /**
+         * name of event
+         */
+        private readonly string $name,
+        /**
+         * instance which publishes event
+         */
+        private readonly PublisherInterface $publisher
+    )
     {
-		$this->name = $eventName;
-		$this->publisher = $publisher;
-	}
+    }
 	
 	/**
 	 * return name of event
 	 * 
 	 * @return string
 	 */
-	public function __toString()
+	public function __toString(): string
     {
 		return $this->name;
 	}

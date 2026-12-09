@@ -31,7 +31,7 @@ use vxPHP\User\RoleHierarchy;
  * allows access to various configured components
  *
  * @author Gregor Kofler
- * @version 1.14.0 2025-01-13
+ * @version 1.14.1 2026-12-09
  */
 class Application
 {
@@ -195,10 +195,10 @@ class Application
                     $e->getMessage()
                 );
             } else {
-                (new Response(sprintf(
+                new Response(sprintf(
                     "Application error!<br>Message: %s",
                     $e->getMessage()), 500
-                ))->send();
+                )->send();
             }
         }
     }
@@ -413,13 +413,8 @@ class Application
     {
         // lazy init
 
-        if ($this->sourcePath === null) {
-
-            $this->sourcePath =
-                $this->rootPath .
-                'src' . DIRECTORY_SEPARATOR;
-
-        }
+        $this->sourcePath ??= $this->rootPath .
+        'src' . DIRECTORY_SEPARATOR;
 
         return $this->sourcePath;
     }
@@ -643,9 +638,7 @@ class Application
             throw new ApplicationException(sprintf("Locale '%s' does not exist.", $localeId), ApplicationException::INVALID_LOCALE);
         }
 
-        if ($this->locales[$localeId] === null) {
-            $this->locales[$localeId] = new Locale($localeId);
-        }
+        $this->locales[$localeId] ??= new Locale($localeId);
 
         return $this->locales[$localeId];
     }

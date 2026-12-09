@@ -15,38 +15,31 @@ namespace vxPHP\Security\Csrf;
  * a CSRF token
  *
  * @author Gregor Kofler
- * @version 0.2.1 2021-11-28
+ * @version 0.2.2 2026-12-09
  *
  */
-class CsrfToken
+class CsrfToken implements \Stringable
 {
-    /**
-     * allows identification of token
-     *
-     * @var string
-     */
-    private string $id;
-
-    /**
-     * the random value of the token
-     *
-     * @var string
-     */
-    private string $value;
-
     /**
      * constructor
      *
      * @param string $id
      * @param string $value
      */
-    public function __construct(string $id, string $value)
+    public function __construct(
+        /**
+         * allows identification of token
+         */
+        private readonly string $id,
+        /**
+         * the random value of the token
+         */
+        private readonly string $value
+    )
     {
-        $this->value = $value;
-        $this->id = $id;
     }
 
-    public function __toString()
+    public function __toString(): string
     {
         return $this->value;
     }

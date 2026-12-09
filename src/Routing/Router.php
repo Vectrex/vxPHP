@@ -22,7 +22,7 @@
      *
      * @author Gregor Kofler, info@gregorkofler.com
      *
-     * @version 2.2.3 2025-01-13
+     * @version 2.2.4 2026-12-09
      *
      */
     class Router
@@ -151,7 +151,7 @@
 
         public function setLocalePrefixes(array $prefixes): self
         {
-            $this->localePrefixes = array_map('strtolower', $prefixes);
+            $this->localePrefixes = array_map(strtolower(...), $prefixes);
             return $this;
         }
 
@@ -239,7 +239,7 @@
 
             // find route
 
-            $route = $this->findRoute($script, $request->getMethod(), array_map('urldecode', $pathSegments));
+            $route = $this->findRoute($script, $request->getMethod(), array_map(urldecode(...), $pathSegments));
 
             // no route found
 
@@ -325,9 +325,7 @@
 
             $scriptMatchingRoutes = array_filter(
                 $this->routes,
-                static function (Route $route) use ($scriptName) {
-                    return !$route->getScriptName() || $route->getScriptName() === $scriptName;
-                }
+                static fn(Route $route) => !$route->getScriptName() || $route->getScriptName() === $scriptName
             );
 
             if (!count($scriptMatchingRoutes)) {

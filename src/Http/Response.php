@@ -23,7 +23,7 @@ namespace vxPHP\Http;
  * @author Fabien Potencier <fabien@symfony.com>
  *
  */
-class Response
+class Response implements \Stringable
 {
     public const int HTTP_CONTINUE = 100;
     public const int HTTP_SWITCHING_PROTOCOLS = 101;
@@ -243,7 +243,7 @@ class Response
      *
      * @see prepare()
      */
-    public function __toString()
+    public function __toString(): string
     {
         return
             sprintf('HTTP/%s %s %s', $this->version, $this->statusCode, $this->statusText)."\r\n".

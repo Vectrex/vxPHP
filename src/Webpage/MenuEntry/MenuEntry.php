@@ -18,9 +18,9 @@ use vxPHP\User\Role;
  * MenuEntry class
  * manages a single menu entry
  *
- * @version 0.8.3 2021-12-06
+ * @version 0.8.4 2026-12-09
  */
-class MenuEntry
+class MenuEntry implements \Stringable
 {
 	/**
 	 * the index counter of menu entries
@@ -32,7 +32,7 @@ class MenuEntry
 	 * the menu the entry belongs to
 	 * @var Menu | null
 	 */
-	protected ?Menu $menu;
+	protected ?Menu $menu = null;
 
 	/**
 	 * the authentication level of the entry
@@ -78,12 +78,6 @@ class MenuEntry
 	protected ?Menu $subMenu = null;
 	
 	/**
-	 * flag indicating whether menu entry destination is an absoulte or relative URL
-	 * @var boolean
-	 */
-	protected bool $localPage;
-	
-	/**
 	 * the URL of the menu entry
 	 * @var string | null
 	 */
@@ -96,11 +90,13 @@ class MenuEntry
      * @param array $attributes
      * @param bool $localPage
      */
-	public function __construct(string $path, array $attributes = [], bool $localPage = true)
+	public function __construct(string $path, array $attributes = [], /**
+     * flag indicating whether menu entry destination is an absoulte or relative URL
+     */
+    protected bool $localPage = true)
     {
 		$this->ndx = self::$count++;
 		$this->setPath($path);
-		$this->localPage = $localPage;
 		$this->attributes = new \stdClass();
 
 		foreach($attributes as $attr => $value) {
@@ -303,7 +299,7 @@ class MenuEntry
                     $script = '/' . $this->menu->getScript() . '/';
                 }
 
-                $this->href = $script . implode('/', array_map('rawurlencode', $pathSegments));
+                $this->href = $script . implode('/', array_map(rawurlencode(...), $pathSegments));
 
 			}
 			else {

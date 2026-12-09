@@ -10,12 +10,12 @@ class DotEnvReaderTest extends TestCase
     public function testFileNotFound(): void
     {
         $this->expectException('InvalidArgumentException');
-        (new DotEnvReader(__DIR__ . '/env/.foo'))->read();
+        new DotEnvReader(__DIR__ . '/env/.foo')->read();
     }
 
     public function testGetenvBooleanParser(): void
     {
-        (new DotEnvReader(__DIR__ . '/env/.env'))->read();
+        new DotEnvReader(__DIR__ . '/env/.env')->read();
         $this->assertEquals('1', getenv('TRUE1'));
         $this->assertEquals('1', getenv('TRUE2'));
         $this->assertEquals('1', getenv('TRUE3'));
@@ -30,7 +30,7 @@ class DotEnvReaderTest extends TestCase
     }
     public function testGet_ENVBooleanParser(): void
     {
-        (new DotEnvReader(__DIR__ . '/env/.env'))->read();
+        new DotEnvReader(__DIR__ . '/env/.env')->read();
         $this->assertTrue($_ENV['TRUE1']);
         $this->assertTrue($_ENV['TRUE2']);
         $this->assertTrue($_ENV['TRUE3']);
@@ -76,7 +76,7 @@ class DotEnvReaderTest extends TestCase
 
     public function testEnvPopulation(): void
     {
-        (new DotEnvReader(__DIR__ . '/env/.env'))->read();
+        new DotEnvReader(__DIR__ . '/env/.env')->read();
 
         $this->assertEquals('dev', $_ENV['MYAPP_ENV']);
         $this->assertEquals('password', $_ENV['DATABASE_PASSWORD']);
@@ -87,7 +87,7 @@ class DotEnvReaderTest extends TestCase
 
     public function testServerPopulation(): void
     {
-        (new DotEnvReader(__DIR__ . '/env/.env'))->read();
+        new DotEnvReader(__DIR__ . '/env/.env')->read();
 
         $this->assertEquals('mysql:host=localhost;dbname=test;', $_SERVER['DATABASE_DNS']);
         $this->assertEquals('root', $_SERVER['DATABASE_USER']);
@@ -99,7 +99,7 @@ class DotEnvReaderTest extends TestCase
 
     public function testGetenv(): void
     {
-        (new DotEnvReader(__DIR__ . '/env/.env'))->read();
+        new DotEnvReader(__DIR__ . '/env/.env')->read();
 
         $this->assertEquals('dev', getenv('MYAPP_ENV'));
         $this->assertEquals('mysql:host=localhost;dbname=test;', getenv('DATABASE_DNS'));
@@ -112,7 +112,7 @@ class DotEnvReaderTest extends TestCase
 
     public function testQuotedStrings(): void
     {
-        (new DotEnvReader(__DIR__ . '/env/.env'))->read();
+        new DotEnvReader(__DIR__ . '/env/.env')->read();
 
         $this->assertEquals('q1', $_ENV['QUOTED1']);
         $this->assertEquals('q2', $_ENV['QUOTED2']);

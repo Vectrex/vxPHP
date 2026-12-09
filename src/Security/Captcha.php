@@ -15,25 +15,20 @@ use vxPHP\Security\Exception\CaptchaException;
 
 /**
  * Captcha
- * @version 0.2.7, 2026-12-04
+ * @version 0.2.8 2026-12-09
  * @author Gregor Kofler
  */
-class Captcha
+class Captcha implements \Stringable
 {
-    private int $charCount;
-    private int $fontSize;
     private array $bgColor = [];
     private array $fontColors = [];
     private array $fonts = [];
     private array $gridColors = [];
     private int $gridSpacing = 8;
     private bool $tiltedLetters = true;
-
-    private string $type;
-    private string $imgType;
     private string $string;
-    private int $height;
-    private int $width;
+    private readonly int $height;
+    private readonly int $width;
     private bool $debug = false;
 
     /**
@@ -43,19 +38,14 @@ class Captcha
      * @param string $type text contain digits, chars or mixed
      * @return void
      */
-    public function __construct(int $charCount = 6, int $fontSize = 32, string $imgType = 'png', string $type = 'mixed')
+    public function __construct(private readonly int $charCount = 6, private readonly int $fontSize = 32, private readonly string $imgType = 'png', private readonly string $type = 'mixed')
     {
-        $this->charCount = $charCount;
-        $this->fontSize = $fontSize;
-        $this->imgType = $imgType;
-        $this->type = $type;
-
         $this->width = ($this->charCount + 2) * $this->fontSize;
         $this->height = ($this->fontSize * 3);
         $this->generateString();
     }
 
-    public function __toString()
+    public function __toString(): string
     {
         return $this->string;
     }
@@ -139,20 +129,11 @@ class Captcha
 
         $this->sendHeader();
 
-        switch ($this->imgType) {
-
-            case 'jpeg':
-                imagejpeg($image);
-                break;
-
-            case 'gif':
-                imagegif($image);
-                break;
-
-            case 'png':
-            default:
-                imagepng($image);
-        }
+        match ($this->imgType) {
+            'jpeg' => imagejpeg($image),
+            'gif' => imagegif($image),
+            default => imagepng($image),
+        };
     }
 
     public function save($path, $filename = null): bool

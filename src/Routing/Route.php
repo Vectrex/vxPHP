@@ -21,10 +21,10 @@ use vxPHP\Http\RedirectResponse;
  *
  * @author Gregor Kofler, info@gregorkofler.com
  *
- * @version 2.1.4 2026-06-11
+ * @version 2.1.5 2026-12-09
  *
  */
-class Route
+class Route implements \Stringable
 {
     /**
      * the router the route is assigned to
@@ -549,7 +549,7 @@ class Route
      */
     public function setRequestMethods(array $requestMethods): self
     {
-        $requestMethods = array_map('strtoupper', $requestMethods);
+        $requestMethods = array_map(strtoupper(...), $requestMethods);
 
         $notAllowed = array_diff($requestMethods, self::KNOWN_REQUEST_METHODS);
 

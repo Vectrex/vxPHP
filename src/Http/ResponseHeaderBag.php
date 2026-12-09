@@ -107,7 +107,7 @@ class ResponseHeaderBag extends HeaderBag
 
         if ($key) {
             $key = strtr($key, self::UPPER, self::LOWER);
-            return 'set-cookie' !== $key ? $headers[$key] ?? [] : array_map('strval', $this->getCookies());
+            return 'set-cookie' !== $key ? $headers[$key] ?? [] : array_map(strval(...), $this->getCookies());
         }
 
         foreach ($this->getCookies() as $cookie) {
@@ -204,9 +204,7 @@ class ResponseHeaderBag extends HeaderBag
      */
     public function removeCookie(string $name, ?string $path = '/', ?string $domain = null): void
     {
-        if (null === $path) {
-            $path = '/';
-        }
+        $path ??= '/';
 
         unset($this->cookies[$domain][$path][$name]);
 

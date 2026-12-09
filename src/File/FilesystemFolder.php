@@ -19,7 +19,7 @@
      *
      * @author Gregor Kofler
      *
-     * @version 0.7.6 2026-11-06
+     * @version 0.7.7 2026-12-09
      */
     class FilesystemFolder
     {
@@ -66,9 +66,7 @@
 
             $realpath = rtrim($realpath, DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR;
 
-            if (!isset(self::$instances[$realpath])) {
-                self::$instances[$realpath] = new self($realpath);
-            }
+            self::$instances[$realpath] ??= new self($realpath);
 
             return self::$instances[$realpath];
         }
@@ -142,7 +140,7 @@
                 $glob .= '.' . $extension;
             }
 
-            foreach (array_filter(glob($glob), 'is_file') as $f) {
+            foreach (array_filter(glob($glob), is_file(...)) as $f) {
                 $result[] = FilesystemFile::getInstance($f);
             }
 

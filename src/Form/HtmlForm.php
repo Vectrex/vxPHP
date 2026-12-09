@@ -32,7 +32,7 @@ use vxPHP\Template\Exception\SimpleTemplateException;
 /**
  * Parent class for HTML forms
  *
- * @version 1.9.11 2025-01-13
+ * @version 1.9.12 2026-12-09
  * @author Gregor Kofler
  *
  * @todo tie submit buttons to other elements of form; use $initFormValues?
@@ -50,18 +50,11 @@ class HtmlForm
     private string $html = '';
 
     /**
-     * name of template file
-     *
-     * @var string|null
-     */
-    private ?string $tplFile;
-
-    /**
      * contents of template file
      *
      * @var string|null
      */
-    private ?string $template;
+    private ?string $template = null;
 
     /**
      * element which initiated the form submit
@@ -88,7 +81,7 @@ class HtmlForm
      *
      * @var array|null
      */
-    private ?array $initFormValues;
+    private ?array $initFormValues = null;
 
     /**
      * array holding all errors evaluated by a validated form
@@ -134,7 +127,7 @@ class HtmlForm
      *
      * @var Request
      */
-    private Request $request;
+    private readonly Request $request;
 
     /**
      * the request data bound to the form
@@ -149,13 +142,6 @@ class HtmlForm
      * @var string
      */
     private string $action;
-
-    /**
-     * the form enctype
-     *
-     * @var string|null
-     */
-    private ?string $encType;
 
     /**
      * the form method
@@ -183,16 +169,20 @@ class HtmlForm
     /**
      * Constructor
      *
-     * @param string|null $template filename
+     * @param string|null $tplFile filename
      * @param string|null $action attribute
      * @param string $method form method attribute
-     * @param string|null $encodingType
+     * @param string|null $encType
      */
-    public function __construct(?string $template = null, ?string $action = null, string $method = 'POST', ?string $encodingType = null)
+    public function __construct(/**
+     * name of template file
+     */
+    private readonly ?string $tplFile = null, ?string $action = null, string $method = 'POST', /**
+     * the form enctype
+     */
+    private ?string $encType = null)
     {
         $this->method = strtoupper($method);
-        $this->encType = $encodingType;
-        $this->tplFile = $template;
 
         $this->request = Request::createFromGlobals();
 
@@ -590,7 +580,7 @@ class HtmlForm
             preg_match_all("/{\s*error_($pattern):(.*?)}/", $this->template, $hits);
 
             if (!empty($hits[1]) && !empty($hits[2]) && count($hits[1]) === count($hits[2])) {
-                return (array_combine($hits[1], array_map('strip_tags', $hits[2])));
+                return (array_combine($hits[1], array_map(strip_tags(...), $hits[2])));
             }
         }
 
@@ -621,9 +611,7 @@ class HtmlForm
             if (is_array($e)) {
                 foreach ($e as $ndx => $elem) {
                     if (!$elem->isValid()) {
-                        if (!isset($this->formErrors[$name])) {
-                            $this->formErrors[$name] = [];
-                        }
+                        $this->formErrors[$name] ??= [];
                         $this->formErrors[$name][$ndx] = new FormError($elem->getValidationErrorMessage());
                     }
                 }
@@ -751,8 +739,8 @@ class HtmlForm
 
             foreach ($elements as $e) {
 
-                if (get_class($e) !== get_class($firstElement)) {
-                    throw new HtmlFormException(sprintf("Class mismatch of form elements array. Expected '%s', found '%s'.", get_class($firstElement), get_class($e)));
+                if ($e::class !== $firstElement::class) {
+                    throw new HtmlFormException(sprintf("Class mismatch of form elements array. Expected '%s', found '%s'.", $firstElement::class, $e::class));
                 }
 
                 // check whether names of element arrays match
@@ -1380,9 +1368,7 @@ class HtmlForm
 
                         // with element arrays it is expected that labels and elements are "close" to each other, therefore odd and even index counts are "merged"
 
-                        if (!isset($this->formElementIndexes[$matches[2]])) {
-                            $this->formElementIndexes[$matches[2]] = 0;
-                        }
+                        $this->formElementIndexes[$matches[2]] ??= 0;
                         if ('label' === strtolower($matches[1])) {
                             $e = $this->elements[$matches[2]][(int)($this->formElementIndexes[$matches[2]] / 2)]->getLabel();
                         } else {

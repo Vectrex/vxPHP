@@ -16,7 +16,7 @@ use vxPHP\Constraint\AbstractConstraint;
 /**
  * check an email for validity
  *
- * @version 0.1.4 2025-01-13
+ * @version 0.1.5 2026-12-09
  * @author Gregor Kofler
  */
 class Email extends AbstractConstraint
@@ -35,7 +35,7 @@ class Email extends AbstractConstraint
 	 *
 	 * @var string
 	 */
-	private string $regExp;
+	private readonly string $regExp;
 
     /**
      * build regular expression against which

@@ -14,23 +14,23 @@ namespace vxPHP\User;
  * A RoleHierarchy Instance represents the hierarchy of all roles
  * 
  * @author Gregor Kofler, info@gregorkofler.com
- * @version 0.1.0 2017-02-10
+ * @version 0.1.1 2026-12-09
  */
-class RoleHierarchy {
-
+class RoleHierarchy
+{
 	/**
 	 * array containing role names and reflecting the hierarchy of roles
 	 * 
 	 * @var array
 	 */
-	protected $hierarchy;
+	protected array $hierarchy;
 
 	/**
 	 * map with all 
 	 *
 	 * @var array
 	 */
-	protected $mappedRoleNames;
+	protected array $mappedRoleNames;
 
 	/**
 	 * Constructor
@@ -58,11 +58,11 @@ class RoleHierarchy {
 	/**
 	 * get all possible sub roles of a role
 	 * 
-	 * @param $role the parent role
-	 * @return array
+	 * @param Role $role the parent role
+	 * @return Role[]
 	 */
-	public function getSubRoles(Role $role) {
-		
+	public function getSubRoles(Role $role): array
+    {
 		$parentName = $role->getRoleName();
 		$subRoles = [];
 		
@@ -75,21 +75,18 @@ class RoleHierarchy {
 		}
 		
 		return $subRoles;
-
 	}
 	
 	/**
 	 * build the map which maps all sub-roles on any level to any of their parent roles
-	 * 
-	 * @param array $hierarchy
 	 */
-	private function buildRoleMap() {
-		
+	private function buildRoleMap(): void
+    {
 		$this->mappedRoleNames = [];
 
 		foreach ($this->hierarchy as $parent => $roles) {
 
-			$roles = array_map('strtolower', $roles);
+			$roles = array_map(strtolower(...), $roles);
 			$this->mappedRoleNames[$parent] = $roles;
 			$additionalRoles = $roles;
 			$foundParent = [];
@@ -119,9 +116,6 @@ class RoleHierarchy {
 			}
 		
 			$this->mappedRoleNames[$parent] = array_unique($this->mappedRoleNames[$parent]);
-
 		}
-		
 	}
-	
 }

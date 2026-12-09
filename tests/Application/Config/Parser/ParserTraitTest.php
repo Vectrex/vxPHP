@@ -12,7 +12,7 @@ class ParserTraitTest extends TestCase
 
     protected function setUp(): void
     {
-        (new DotEnvReader(__DIR__ . '/../env/.env'))->read();
+        new DotEnvReader(__DIR__ . '/../env/.env')->read();
     }
 
     public static function envAndValues(): array

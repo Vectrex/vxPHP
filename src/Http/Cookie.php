@@ -21,22 +21,18 @@ namespace vxPHP\Http;
  *
  * @author Johannes M. Schmitt <schmittjoh@gmail.com>
  */
-class Cookie
+class Cookie implements \Stringable
 {
     public const string SAMESITE_NONE = 'none';
     public const string SAMESITE_LAX = 'lax';
     public const string SAMESITE_STRICT = 'strict';
 
     protected string $name;
-    protected ?string $value;
-    protected ?string $domain;
     protected int $expire;
     protected string $path;
-    protected ?bool $secure;
-    protected bool $httpOnly;
 
-    private string $raw;
-    private ?string $sameSite;
+    private readonly string $raw;
+    private readonly ?string $sameSite;
     private bool $secureDefault = false;
 
     private static string $reservedCharsList = "=,; \t\r\n\v\f";
@@ -95,7 +91,7 @@ class Cookie
      * @param string|null $sameSite Whether the cookie will be available for cross-site requests
      *
      */
-    public function __construct(string $name, ?string $value = null, \DateTimeInterface|int|string $expire = 0, ?string $path = '/', ?string $domain = null, ?bool $secure = false, bool $httpOnly = true, bool $raw = false, ?string $sameSite = null)
+    public function __construct(string $name, protected ?string $value = null, \DateTimeInterface|int|string $expire = 0, ?string $path = '/', protected ?string $domain = null, protected ?bool $secure = false, protected bool $httpOnly = true, bool $raw = false, ?string $sameSite = null)
     {
         if ($raw && false !== strpbrk($name, self::$reservedCharsList)) {
             throw new \InvalidArgumentException(sprintf('The cookie name "%s" contains invalid characters.', $name));
@@ -117,12 +113,8 @@ class Cookie
         }
 
         $this->name = $name;
-        $this->value = $value;
-        $this->domain = $domain;
         $this->expire = 0 < $expire ? (int) $expire : 0;
         $this->path = empty($path) ? '/' : $path;
-        $this->secure = $secure;
-        $this->httpOnly = $httpOnly;
         $this->raw = $raw;
 
         if ('' === $sameSite) {
@@ -143,7 +135,7 @@ class Cookie
      *
      * @return string The cookie
      */
-    public function __toString()
+    public function __toString(): string
     {
         if ($this->isRaw()) {
             $str = $this->getName();

@@ -23,7 +23,7 @@ use vxPHP\Template\Filter\Spaceless;
  * A simple templating system
  *
  * @author Gregor Kofler
- * @version 2.5.2 2026-06-08
+ * @version 2.5.3 2026-12-09
  */
 
 class SimpleTemplate
@@ -33,7 +33,7 @@ class SimpleTemplate
      *
      * @var TemplateBuffer
      */
-    private TemplateBuffer $bufferInstance;
+    private readonly TemplateBuffer $bufferInstance;
 
     /**
      * the raw string of the template contents
@@ -50,20 +50,20 @@ class SimpleTemplate
      *
      * @var array|null
      */
-    private ?array $blocks;
+    private ?array $blocks = null;
 
     /**
      * array with slot names provided by a template
      * contains the result of parsing <!-- { block:<block-name> } --> comments
      */
-    private ?array $slots;
+    private ?array $slots = null;
 
     /**
      * @var string|null
      *
      * the processed template string
      */
-    private ?string $contents;
+    private ?string $contents = null;
 
     /**
      * store for added custom filters with addFilter()
@@ -78,7 +78,7 @@ class SimpleTemplate
      *
      * @var SimpleTemplateFilterInterface []
      */
-    private array $defaultFilters;
+    private readonly array $defaultFilters;
 
     /**
      * ids of blocked filters
@@ -345,11 +345,11 @@ class SimpleTemplate
      */
     public function addFilter(SimpleTemplateFilterInterface $filter): self
     {
-        if (array_key_exists(strtolower(get_class($filter)), $this->defaultFilters)) {
-            throw new SimpleTemplateException(sprintf("Filter class '%s' is already configured as default filter.", get_class($filter)));
+        if (array_key_exists(strtolower($filter::class), $this->defaultFilters)) {
+            throw new SimpleTemplateException(sprintf("Filter class '%s' is already configured as default filter.", $filter::class));
         }
 
-        $this->filters[strtolower(get_class($filter))] = $filter;
+        $this->filters[strtolower($filter::class)] = $filter;
         return $this;
     }
 
@@ -423,14 +423,14 @@ class SimpleTemplate
                     // check whether instance implements FilterInterface
 
                     if (!$instance instanceof SimpleTemplateFilterInterface) {
-                        throw new SimpleTemplateException(sprintf("Template filter '%s' (class %s) does not implement the SimpleTemplateFilterInterface.", $id, get_class($filter)));
+                        throw new SimpleTemplateException(sprintf("Template filter '%s' (class %s) does not implement the SimpleTemplateFilterInterface.", $id, $filter::class));
                     }
 
-                    if (array_key_exists(strtolower(get_class($instance)), $filtersToApply)) {
-                        throw new SimpleTemplateException("Template filter '%s' (class %s) has been already set.", $id, get_class($filter));
+                    if (array_key_exists(strtolower($instance::class), $filtersToApply)) {
+                        throw new SimpleTemplateException("Template filter '%s' (class %s) has been already set.", $id, $filter::class);
                     }
 
-                    $filtersToApply[strtolower(get_class($instance))] = $instance;
+                    $filtersToApply[strtolower($instance::class)] = $instance;
                 }
             }
         }
@@ -509,7 +509,7 @@ class SimpleTemplate
 
         $this->bufferInstance->__rawContents = $this->contents;
 
-        $closure = function ($outer) {
+        $closure = function ($outer): void {
 
             ob_start();
 
@@ -557,13 +557,13 @@ class SimpleTemplate
 
             $this->parentTemplateFilename = $matches[1][0][0];
 
-            $blocks = array_filter(preg_split(self::EXTEND_REX, $this->rawContents), 'trim');
+            $blocks = array_filter(preg_split(self::EXTEND_REX, $this->rawContents), trim(...));
 
             if (count($matches[2]) !== count($blocks)) {
                 throw new SimpleTemplateException('Mismatch of block markers and block contents. Block contents must not be empty.');
             }
 
-            $this->blocks = array_combine(array_column($matches[2], 0), array_map('trim', $blocks));
+            $this->blocks = array_combine(array_column($matches[2], 0), array_map(trim(...), $blocks));
         } // no blocks
 
         else {

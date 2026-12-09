@@ -21,7 +21,7 @@ use vxPHP\Template\SimpleTemplate;
  * custom error handling and debugging functionality
  *
  * @author Gregor Kofler
- * @version 0.2.4 2024-11-21
+ * @version 0.2.5 2026-12-09
  */
 class ExceptionHandler
 {
@@ -61,7 +61,7 @@ class ExceptionHandler
             ob_clean();
             $this->createResponse($e)->send();
         } catch (\Exception $e) {
-            printf('Exception thrown when handling exception (%s: %s)', get_class($e), $e->getMessage());
+            printf('Exception thrown when handling exception (%s: %s)', $e::class, $e->getMessage());
             exit();
         }
     }
@@ -146,7 +146,7 @@ class ExceptionHandler
 
         $rowTpl = '<tr><td>%d</td><td>%s</td><td>%d</td><td>%s</td></tr>';
 
-        $content = sprintf($headerTpl, $e->getMessage(), get_class($e), $e->getMessage());
+        $content = sprintf($headerTpl, $e->getMessage(), $e::class, $e->getMessage());
 
         foreach ($e->getTrace() as $ndx => $level) {
 

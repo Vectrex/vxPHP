@@ -10,26 +10,24 @@
 
 namespace vxPHP\User;
 
-
 /**
  * Represents a role assigned to a user
  * 
  * @author Gregor Kofler, info@gregorkofler.com
- * @version 0.1.0 2017-02-10
+ * @version 0.1.1 2026-12-09
  */
-class Role {
-
+class Role implements \Stringable
+{
 	/**
 	 * name of the role
 	 *
 	 * @var string
 	 */
-	protected $roleName;
+	protected string $roleName;
 
-	public function __construct($role) {
-
+	public function __construct(string $role)
+    {
 		$this->roleName = strtolower($role);
-
 	}
 
 	/**
@@ -37,10 +35,9 @@ class Role {
 	 * 
 	 * @return string
 	 */
-	public function getRoleName() {
-
+	public function getRoleName(): string
+    {
 		return $this->roleName;
-
 	}
 	
 	/**
@@ -48,10 +45,8 @@ class Role {
 	 * 
 	 * @return string
 	 */
-	public function __toString() {
-
+	public function __toString(): string
+    {
 		return $this->roleName;
-
 	}
-	
 }

@@ -16,14 +16,14 @@
      * implements ImageModfier for gdLib
      *
      * @author Gregor Kofler
-     * @version 0.6.3 2026-07-06
+     * @version 0.6.4 2026-12-09
      */
     class Gd extends ImageModifier
     {
         /**
          * @var \stdClass
          */
-        private \stdClass $src;
+        private readonly \stdClass $src;
         /**
          * @var array
          */

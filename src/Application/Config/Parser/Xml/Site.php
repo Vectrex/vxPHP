@@ -34,9 +34,7 @@ class Site implements XmlParserInterface
             $k = $childNode->nodeName;
 
             if ('locales' === $k) {
-                if (!isset($site->locales)) {
-                    $site->locales = [];
-                }
+                $site->locales ??= [];
 
                 foreach ($childNode->getElementsByTagName('locale') as $locale) {
                     $loc = $locale->getAttribute('value');

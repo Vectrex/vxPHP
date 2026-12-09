@@ -203,7 +203,7 @@ class IbanTest extends TestCase
     public function testInvalidIban($value): void
     {
 
-        $this->assertFalse((new Iban())->validate($value), sprintf("Invalid '%s' did validate.", $value));
+        $this->assertFalse(new Iban()->validate($value), sprintf("Invalid '%s' did validate.", $value));
 
     }
 
@@ -211,7 +211,7 @@ class IbanTest extends TestCase
     public function testValidIban($value): void
     {
 
-        $this->assertTrue((new Iban())->validate($value), sprintf("Valid '%s' did not validate.", $value));
+        $this->assertTrue(new Iban()->validate($value), sprintf("Valid '%s' did not validate.", $value));
 
     }
 

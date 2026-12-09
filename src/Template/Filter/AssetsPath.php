@@ -40,9 +40,7 @@ class AssetsPath extends SimpleTemplateFilter implements SimpleTemplateFilterInt
 
             $templateString = preg_replace_callback(
                 '~<(.*?)\s+src=("|\')(?![a-z]+://)([^"\']+)\2(.*?)>~i',
-                static function ($matches) use ($assetsPath) {
-                    return '<' . $matches[1] . ' src=' . $matches[2] . $assetsPath . ltrim($matches[3], '/') . $matches[2] . $matches[4] . '>';
-                },
+                static fn($matches) => '<' . $matches[1] . ' src=' . $matches[2] . $assetsPath . ltrim($matches[3], '/') . $matches[2] . $matches[4] . '>',
                 $templateString
             );
 
