@@ -17,7 +17,7 @@ namespace vxPHP\Session;
  *
  * @author Gregor Kofler
  *
- * @version 0.2.1 2023-02-05
+ * @version 0.3.0 2026-12-04
  *
  */
 class NativeSessionStorage
@@ -28,23 +28,17 @@ class NativeSessionStorage
     private bool $started = false;
 
     /**
-     * @var \SessionHandlerInterface
-     */
-    private \SessionHandlerInterface $saveHandler;
-
-    /**
      * @var SessionDataBag
      */
     private SessionDataBag $sessionDataBag;
 
     /**
-     * initialize storage mechanism, set save handler
+     * initialize storage mechanism
      */
     public function __construct()
     {
         session_register_shutdown();
         $this->sessionDataBag = new SessionDataBag();
-        $this->setSaveHandler();
     }
 
     /**
@@ -93,20 +87,6 @@ class NativeSessionStorage
         }
 
         return $this->sessionDataBag;
-    }
-
-    /**
-     * set custom save handler for PHP 5.4+
-     *
-     * @throws \RuntimeException
-     */
-    private function setSaveHandler(): void
-    {
-        $this->saveHandler = new NativeSessionWrapper();
-
-        if (!session_set_save_handler($this->saveHandler, false)) {
-            throw new \RuntimeException('Could not  set session save handler.');
-        }
     }
 
     /**
