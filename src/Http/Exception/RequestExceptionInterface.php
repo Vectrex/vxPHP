@@ -1,6 +1,6 @@
 <?php
 
-/*
+/**
  * This file is part of the vxPHP/vxWeb framework
  *
  * (c) Gregor Kofler <info@gregorkofler.com>

@@ -4,7 +4,7 @@ namespace vxPHP\Constraint\Validator;
 
 use vxPHP\Constraint\AbstractConstraint;
 
-/*
+/**
  * This file is part of the vxPHP/vxWeb framework
  *
  * (c) Gregor Kofler <info@gregorkofler.com>

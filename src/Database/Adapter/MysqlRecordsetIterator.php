@@ -1,5 +1,5 @@
 <?php
-/*
+/**
  * This file is part of the vxPHP/vxWeb framework
  *
  * (c) Gregor Kofler <info@gregorkofler.com>
@@ -20,7 +20,6 @@ use vxPHP\Database\RecordsetIteratorInterface;
  *
  * @version 0.1.0, 2018-04-12
  */
-
 class MysqlRecordsetIterator extends \ArrayIterator implements RecordsetIteratorInterface
 {
     /**
